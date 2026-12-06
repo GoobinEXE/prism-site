@@ -465,7 +465,7 @@
   font-weight: 600;
 }
 
-/* ─── Moldura de celular (prints) ─── */
+/* ─── Moldura de celular (prints do tutorial) ─── */
 .lumen-phone {
   aspect-ratio: 9 / 19.5;
   width: 100%;
@@ -487,20 +487,6 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.lumen-screens {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem;
-  list-style: none;
-  padding: 0;
-}
-
-@media (min-width: 768px) {
-  .lumen-screens {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
 }
 
 /* ─── Problemas (details) ─── */

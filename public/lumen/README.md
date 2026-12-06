@@ -22,10 +22,6 @@ O script calcula tamanho e SHA-256, atualiza `latest.json` e imprime os comandos
 
 O banner do topo é o cabeçalho da App Store do Lumen (`Design/store/app-store/cabecalho.png` no repo do app), exportado em `banner-2400.webp` e `banner-1280.webp` (`sips -Z` + `cwebp -q 82`). O fundo `#F6F1DE` da arte é o mesmo do hero, então as bordas somem. Mudou a arte, exporte de novo com o mesmo nome.
 
-## Prints do app
-
-As telas Início, Dia, Remédios e Pasta clínica em `screens/` vêm das capturas da App Store (`Design/store/app-store/telas` no repo do app, 1320×2868), reduzidas com `sips -Z 1180` e convertidas com `cwebp -q 80`. Os nomes estão em `lumenScreens` (`src/lib/lumen.ts`). Mudou a tela no app, exporte de novo com o mesmo nome.
-
 ## Prints do tutorial (opcionais)
 
 Salve em `tutorial/` e registre em `lumenTutorialImages` (`src/lib/lumen.ts`) com `alt` em pt e en descrevendo o que tocar. A chave é `<marca>-<passo>` ou só `<passo>` (vale para todas as abas).

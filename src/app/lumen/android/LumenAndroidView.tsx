@@ -22,8 +22,6 @@ import {
   lumenAssets,
   lumenPublished,
   lumenRelease,
-  lumenScreenUrl,
-  type LumenScreenKey,
 } from "@/lib/lumen";
 import { InstallGuide } from "./InstallGuide";
 import { detectDevice, type Device } from "./device";
@@ -31,8 +29,6 @@ import { detectDevice, type Device } from "./device";
 type LumenAndroidViewProps = {
   qr: { size: number; d: string };
 };
-
-const SCREENS: LumenScreenKey[] = ["home", "day", "meds", "clinical"];
 
 const subscribeLocale = (onChange: () => void) => {
   window.addEventListener(LOCALE_EVENT, onChange);
@@ -121,10 +117,6 @@ export function LumenAndroidView({ qr }: LumenAndroidViewProps) {
         date: formatReleaseDate(release.releasedAt, locale),
       })
     : fill(t.hero.pendingVersion, { version: release.version });
-  const screens = SCREENS.flatMap((key) => {
-    const src = lumenScreenUrl(key);
-    return src ? [{ key, src }] : [];
-  });
 
   useEffect(() => {
     let alive = true;
@@ -234,36 +226,6 @@ export function LumenAndroidView({ qr }: LumenAndroidViewProps) {
           </div>
         </div>
       </section>
-
-      {screens.length ? (
-        <section className="lumen-section" aria-labelledby="lumen-screens">
-          <div className="lumen-wrap">
-            <h2 id="lumen-screens" className="lumen-title">
-              {t.screens.title}
-            </h2>
-            <ul className="lumen-screens mt-8">
-              {screens.map(({ key, src }) => (
-                <li key={key}>
-                  <figure className="lumen-phone">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={src}
-                      alt={fill(t.screens.alt, {
-                        screen: t.screens.labels[key],
-                      })}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </figure>
-                  <p className="label-caps lumen-muted mt-3 text-center">
-                    {t.screens.labels[key]}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      ) : null}
 
       <section
         id="instalar"

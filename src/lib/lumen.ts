@@ -41,20 +41,6 @@ export const lumenAssets = {
   },
 };
 
-export type LumenScreenKey = "home" | "day" | "meds" | "clinical";
-
-export const lumenScreens: Partial<Record<LumenScreenKey, string>> = {
-  home: "inicio.webp",
-  day: "dia.webp",
-  meds: "remedios.webp",
-  clinical: "pasta-clinica.webp",
-};
-
-export const lumenScreenUrl = (key: LumenScreenKey) => {
-  const file = lumenScreens[key];
-  return file ? withBase(`/lumen/screens/${file}`) : null;
-};
-
 export type LumenTutorialImage = {
   file: string;
   alt: { pt: string; en: string };
