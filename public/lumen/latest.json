@@ -1,18 +1,26 @@
 {
   "schema": 1,
   "app": "dev.prism.lumen",
-  "version": "1.0.0",
-  "build": 20,
+  "version": "1.0.2",
+  "build": 21,
   "releasedAt": "2026-12-06",
   "minAndroid": "8.0",
   "minSdk": 26,
   "minSupportedBuild": 20,
-  "apkUrl": "https://github.com/GoobinEXE/lumen-android/releases/download/v1.0.0/lumen-1.0.0-20.apk",
-  "sizeBytes": 0,
-  "sha256": "",
+  "apkUrl": "https://github.com/GoobinEXE/lumen-android/releases/download/v1.0.2/lumen-1.0.2-21.apk",
+  "sizeBytes": 72652622,
+  "sha256": "3a6229b199f699c0978daa5822744500caf2e144c52d40a3443a2bc1b1b94423",
   "pageUrl": "https://goobinexe.github.io/prism-site/lumen/android",
   "notes": {
-    "pt": ["Primeira versão do Lumen para Android."],
-    "en": ["First Lumen release for Android."]
+    "pt": [
+      "Primeira versão do Lumen para Android baixada pelo site.",
+      "Sua ficha ganhou uma pergunta opcional sobre neurodivergência, com várias opções.",
+      "O app avisa quando sair versão nova e abre esta página. Dá para desligar em Ajustes."
+    ],
+    "en": [
+      "First Lumen release for Android from the website.",
+      "Your profile has an optional neurodivergence question, with several options.",
+      "The app tells you when a new version is out and opens this page. You can turn it off in Settings."
+    ]
   }
 }
