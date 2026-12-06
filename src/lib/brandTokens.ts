@@ -61,3 +61,21 @@ export const SURFACE = {
   prismGlass: "#EAE3D6",
   prismElevated: "#F6F2EB",
 } as const;
+
+export const LUMEN = {
+  primary: "#1FAF8A",
+  primaryBright: "#3DDC97",
+  primaryInk: "#2E856E",
+  primarySoft: "#E3F4EE",
+  sage: "#5F7A6C",
+  sageSoft: "#E8EEEA",
+  bg: "#F2F5F3",
+  bgDark: "#141816",
+  card: "#FFFFFF",
+  cardDark: "#1C211E",
+  border: "#D8E0DA",
+  warn: "#D97706",
+  warnSoft: "#FFF4E5",
+  iconBg: "#F6F1DE",
+  iconBgDark: "#16161A",
+} as const;

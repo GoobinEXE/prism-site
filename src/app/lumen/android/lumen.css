@@ -1,0 +1,562 @@
+/* Lumen para Android: moldura Prism, conteúdo Lumen (tokens do app, LUMEN em brandTokens.ts) */
+
+.lumen {
+  --l-primary: #1faf8a;
+  --l-on-primary: #141816;
+  --l-primary-soft: #e3f4ee;
+  --l-primary-ink: #1f6f5a;
+  --l-sage: #5f7a6c;
+  --l-sage-soft: #e8eeea;
+  --l-bg: #f2f5f3;
+  --l-card: #ffffff;
+  --l-border: #d8e0da;
+  --l-text: #141816;
+  --l-text-2: #2c3530;
+  --l-muted: #4a5a51;
+  --l-link: #5f7a6c;
+  --l-warn: #d97706;
+  --l-warn-soft: #fff4e5;
+  --l-icon-bg: #f6f1de;
+  --l-terminal: #141816;
+  --l-focus: #1f6f5a;
+  --l-tab-on-bg: #141816;
+  --l-tab-on-text: #f2f5f3;
+  --l-tab-on-hint: #3ddc97;
+  --l-r-card: 24px;
+  --l-r-field: 18px;
+  --l-r-panel: 36px;
+
+  --font-lumen: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", var(--font-roboto), Roboto, sans-serif;
+  --font-lumen-mono: ui-monospace, "SF Mono", SFMono-Regular, var(--font-roboto-mono), "Roboto Mono", monospace;
+  --font-display: var(--font-lumen);
+  --font-body: var(--font-lumen);
+  --font-mono: var(--font-lumen-mono);
+
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  background: var(--l-bg);
+  color: var(--l-text);
+  font-family: var(--font-lumen);
+}
+
+@media (prefers-color-scheme: dark) {
+  .lumen {
+    --l-primary-soft: rgba(31, 175, 138, 0.16);
+    --l-primary-ink: #3ddc97;
+    --l-sage-soft: #232a26;
+    --l-bg: #141816;
+    --l-card: #1c211e;
+    --l-border: rgba(255, 255, 255, 0.08);
+    --l-text: #e8eeea;
+    --l-text-2: #cdd6d0;
+    --l-muted: #a9b8af;
+    --l-link: #a9b8af;
+    --l-warn-soft: #2a2117;
+    --l-icon-bg: #16161a;
+    --l-terminal: #0e110f;
+    --l-focus: #3ddc97;
+    --l-tab-on-bg: #e8eeea;
+    --l-tab-on-text: #141816;
+    --l-tab-on-hint: #1f6f5a;
+  }
+}
+
+.lumen :focus-visible {
+  outline: 2px solid var(--l-focus);
+  outline-offset: 3px;
+}
+
+.lumen-wrap {
+  width: 100%;
+  max-width: 60rem;
+  margin-inline: auto;
+  padding-inline: var(--margin);
+}
+
+/* ─── Hero: banner (cabeçalho da App Store do Lumen) ─── */
+.lumen-hero {
+  --l-banner-bg: #f6f1de;
+
+  padding-top: var(--header-h);
+  background: var(--l-banner-bg);
+}
+
+@media (prefers-color-scheme: dark) {
+  .lumen-hero {
+    background: var(--l-bg);
+  }
+}
+
+.lumen-hero__banner {
+  background: var(--l-banner-bg);
+}
+
+.lumen-hero__banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: 52% 50%;
+}
+
+@media (min-width: 640px) {
+  .lumen-hero__banner img {
+    aspect-ratio: 16 / 9;
+    max-height: min(52svh, 30rem);
+    object-fit: contain;
+  }
+}
+
+.lumen-hero__content {
+  display: grid;
+  gap: 2rem;
+  padding-top: clamp(2rem, 5vw, 3.5rem);
+  padding-bottom: clamp(0.5rem, 2vw, 1rem);
+}
+
+@media (min-width: 900px) {
+  .lumen-wrap.lumen-hero__content {
+    max-width: 74rem;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    column-gap: clamp(3rem, 6vw, 6rem);
+    align-items: start;
+  }
+}
+
+.lumen-hero__title {
+  margin: 0;
+}
+
+.lumen-hero__name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 11vw, 6rem);
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: var(--title-tracking);
+  text-transform: uppercase;
+  color: var(--l-text);
+}
+
+.lumen-hero__lead {
+  max-width: 40ch;
+  margin-top: 1.5rem;
+}
+
+.lumen-hero__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+@media (min-width: 900px) {
+  .lumen-hero__side {
+    padding-top: 0.5rem;
+  }
+}
+
+.lumen-icon {
+  display: block;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  border-radius: 13px;
+  background: var(--l-icon-bg) var(--lumen-icon) center / 150% no-repeat;
+}
+
+@media (prefers-color-scheme: dark) {
+  .lumen-icon {
+    background-image: var(--lumen-icon-night);
+  }
+}
+
+.lumen-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: var(--l-r-field);
+  background: var(--l-sage-soft);
+  color: var(--l-text);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* ─── Links ─── */
+.lumen-link {
+  align-items: center;
+  min-height: 44px;
+  color: var(--l-text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.lumen-card .lumen-link {
+  color: var(--l-link);
+}
+
+.lumen-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* ─── Selos de download: App Store oficial + APK no mesmo formato ─── */
+.lumen-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.lumen-store__badge {
+  display: inline-flex;
+  border-radius: 9px;
+}
+
+.lumen-store__badge img {
+  display: block;
+  width: auto;
+  height: 48px;
+}
+
+.lumen-apk {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 48px;
+  padding: 0 1rem 0 0.75rem;
+  border: 1px solid #a6a6a6;
+  border-radius: 9px;
+  background: #000000;
+  color: #ffffff;
+  font-family: var(--font-lumen);
+  text-decoration: none;
+}
+
+.lumen-apk[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.lumen-apk__icon {
+  width: 1.6rem;
+  height: 1.6rem;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lumen-apk__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.lumen-apk__top {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.lumen-apk__name {
+  margin-top: 2px;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* ─── QR (computador) ─── */
+.lumen-qr {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.lumen-qr__code {
+  width: 6.5rem;
+  height: 6.5rem;
+  flex-shrink: 0;
+  border-radius: var(--l-r-field);
+}
+
+.lumen-qr__bg {
+  fill: #ffffff;
+}
+
+.lumen-qr__fg {
+  fill: #141816;
+}
+
+/* ─── Tipografia ─── */
+.lumen-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.125rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: var(--title-tracking);
+  text-transform: uppercase;
+  color: var(--l-text);
+}
+
+.lumen-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 3vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--l-text);
+}
+
+.lumen-h3 {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--l-text);
+}
+
+.lumen-lead {
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: var(--l-text);
+}
+
+.lumen-body {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--l-text-2);
+}
+
+.lumen .lumen-muted {
+  color: var(--l-muted);
+}
+
+/* ─── Seções e cartões ─── */
+.lumen-section {
+  padding-top: clamp(3rem, 7vw, 5rem);
+}
+
+.lumen-foot {
+  padding-bottom: clamp(3.5rem, 8vw, 6rem);
+}
+
+.lumen-card {
+  background: var(--l-card);
+  border: 1px solid var(--l-border);
+  border-radius: var(--l-r-card);
+  padding: clamp(1.25rem, 3.5vw, 2rem);
+}
+
+.lumen-note {
+  border-radius: var(--l-r-field);
+  background: var(--l-sage-soft);
+  padding: 1rem 1.25rem;
+  color: var(--l-text);
+  line-height: 1.5;
+}
+
+.lumen-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-top: 0.55rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--l-primary);
+}
+
+/* ─── Abas ─── */
+.lumen-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.lumen-tab {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.15rem;
+  min-height: 52px;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--l-border);
+  border-radius: var(--l-r-field);
+  background: var(--l-card);
+  color: var(--l-text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lumen-tab[aria-selected="true"] {
+  border-color: var(--l-tab-on-bg);
+  background: var(--l-tab-on-bg);
+  color: var(--l-tab-on-text);
+}
+
+.lumen-tab__hint {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--l-primary-ink);
+}
+
+.lumen-tab[aria-selected="true"] .lumen-tab__hint {
+  color: var(--l-tab-on-hint);
+}
+
+@media (max-width: 479px) {
+  .lumen-tab {
+    flex: 1 1 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 0.75rem;
+    min-height: 48px;
+  }
+}
+
+/* ─── Passos ─── */
+.lumen-steps {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lumen-step {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: start;
+  color: var(--l-text);
+  line-height: 1.5;
+}
+
+.lumen-step > div > p,
+.lumen-step > p {
+  padding-top: 0.45rem;
+}
+
+.lumen-step__num {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 14px;
+  background: var(--l-primary-soft);
+  color: var(--l-primary-ink);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+/* ─── Moldura de celular (prints) ─── */
+.lumen-phone {
+  aspect-ratio: 9 / 19.5;
+  width: 100%;
+  max-width: 15rem;
+  margin-inline: auto;
+  overflow: hidden;
+  border: 6px solid var(--l-text);
+  border-radius: 36px;
+  background: var(--l-sage-soft);
+}
+
+.lumen-phone--step {
+  max-width: 12rem;
+  margin-inline: 0;
+}
+
+.lumen-phone img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lumen-screens {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  list-style: none;
+  padding: 0;
+}
+
+@media (min-width: 768px) {
+  .lumen-screens {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ─── Problemas (details) ─── */
+.lumen-faq {
+  border: 1px solid var(--l-border);
+  border-radius: var(--l-r-field);
+  background: var(--l-card);
+}
+
+.lumen-faq > summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 0.9rem 3rem 0.9rem 1.25rem;
+  color: var(--l-text);
+  font-weight: 600;
+  line-height: 1.4;
+  list-style: none;
+  cursor: pointer;
+}
+
+.lumen-faq > summary::-webkit-details-marker {
+  display: none;
+}
+
+.lumen-faq > summary::after {
+  content: "+";
+  position: absolute;
+  right: 1.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-mono);
+  font-size: 1.125rem;
+  color: var(--l-muted);
+}
+
+.lumen-faq[open] > summary::after {
+  content: "−";
+}
+
+.lumen-faq > p {
+  padding: 0 1.25rem 1.25rem;
+}
+
+.lumen-faq > summary:focus-visible {
+  border-radius: var(--l-r-field);
+}
+
+/* ─── Terminal ─── */
+.lumen-terminal .terminal {
+  border-radius: var(--l-r-field);
+  background: var(--l-terminal);
+}
+
+.lumen-terminal .terminal code {
+  white-space: normal;
+  word-break: break-all;
+}
