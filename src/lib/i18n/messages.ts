@@ -389,7 +389,7 @@ const en: Messages = {
       "Today I'm at the Paraná state government's Office of Service and Data Governance. I've done BI and IT support there, and now I work as an AI researcher: I test where generative AI and document automation make sense in the state's public services.",
     brands: "Prism and Dark Room",
     brandsP1:
-      "Outside of work hours, I build things. Prism is home to the software: Lumen, our main project for keeping track of ADHD, sleep and routine; Cartograph, our first published and finished project, a research hub that searches 27 open scientific databases at once; Prism Translate, which translates text straight from the Mac menu bar; and custom-built websites.",
+      "Outside of work hours, I build things. Prism is home to the software: Lumen, our main project for keeping track of routine, mood, meds and sleep; Cartograph, our first published and finished project, a research hub that searches 27 open scientific databases at once; Prism Translate, which translates text straight from the Mac menu bar; and custom-built websites.",
     brandsP1Link: "See our work",
     brandsP2:
       "Dark Room is my corner for games and the gaming community. The flagship is LimboOS, a companion for tabletop RPG campaigns that's already live. During a session it hands players intel, tapes, dossiers and achievements, so the story keeps going away from the table and the game master gets more tools to tell it. Alongside it are Route 1 Kit, Pokéwalker Companion and VidelBOT, a bot for Discord servers.",
@@ -717,7 +717,7 @@ const pt: Messages = {
       "Hoje estou na Superintendência-Geral de Governança de Serviços e Dados. Passei por BI e suporte de TI e agora sou pesquisador em inteligência artificial, testando onde IA generativa e automação de documentos fazem sentido nos serviços públicos do Paraná.",
     brands: "Prism e Dark Room",
     brandsP1:
-      "Fora do expediente, eu construo coisas. O Prism é a casa dos softwares: o Lumen, nosso projeto principal para acompanhar TDAH, sono e rotina; o Cartograph, primeiro projeto publicado e finalizado, um buscador acadêmico que pesquisa em 27 bases científicas abertas de uma vez; o Prism Translate, que traduz texto direto da barra de menus do Mac; e sites feitos sob medida.",
+      "Fora do expediente, eu construo coisas. O Prism é a casa dos softwares: o Lumen, nosso projeto principal para acompanhar rotina, humor, remédios e sono; o Cartograph, primeiro projeto publicado e finalizado, um buscador acadêmico que pesquisa em 27 bases científicas abertas de uma vez; o Prism Translate, que traduz texto direto da barra de menus do Mac; e sites feitos sob medida.",
     brandsP1Link: "Ver o trabalho",
     brandsP2:
       "A Dark Room é o meu canto de jogos e da comunidade gamer. O carro-chefe é o LimboOS, um companion para campanhas de RPG de mesa que já está no ar. Durante a sessão, ele entrega aos jogadores intel, fitas, dossiês e conquistas, então a história continua fora da mesa e o mestre ganha mais ferramentas para contar ela. Junto dele ficam o Route 1 Kit, o Pokéwalker Companion e o VidelBOT, um bot para servidores de Discord.",

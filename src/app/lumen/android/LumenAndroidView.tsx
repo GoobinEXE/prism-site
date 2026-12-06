@@ -41,11 +41,16 @@ const subscribeLocale = (onChange: () => void) => {
 
 const subscribeNothing = () => () => {};
 
-function AppStoreBadge({ alt }: { alt: string }) {
+function AppStoreBadge({ alt, locale }: { alt: string; locale: Locale }) {
   return (
     <a href={LUMEN_APP_STORE_URL} className="lumen-store__badge" rel="noopener">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={lumenAssets.appStoreBadge} alt={alt} width={144} height={48} />
+      <img
+        src={lumenAssets.appStoreBadge[locale]}
+        alt={alt}
+        width={144}
+        height={48}
+      />
     </a>
   );
 }
@@ -169,7 +174,7 @@ export function LumenAndroidView({ qr }: LumenAndroidViewProps) {
                 <p className="lumen-body mt-2">{t.ios.body}</p>
                 <div className="mt-5">
                   {LUMEN_APP_STORE_URL ? (
-                    <AppStoreBadge alt={t.ios.cta} />
+                    <AppStoreBadge alt={t.ios.cta} locale={locale} />
                   ) : (
                     <p className="lumen-body lumen-muted">{t.ios.noLink}</p>
                   )}
@@ -188,7 +193,7 @@ export function LumenAndroidView({ qr }: LumenAndroidViewProps) {
                       published={lumenPublished}
                     />
                     {LUMEN_APP_STORE_URL ? (
-                      <AppStoreBadge alt={t.ios.cta} />
+                      <AppStoreBadge alt={t.ios.cta} locale={locale} />
                     ) : null}
                   </div>
                   <p

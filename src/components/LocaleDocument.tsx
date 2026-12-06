@@ -13,7 +13,14 @@ export function LocaleDocument() {
     document.documentElement.lang = localeHtmlLang[locale];
     document.documentElement.setAttribute("data-locale", locale);
     const path = (pathname.replace(/\.html$/, "") || "/").replace(/\/$/, "") || "/";
-    document.title = t.meta.routes[path] ?? t.meta.defaultTitle;
+    const title = t.meta.routes[path] ?? t.meta.defaultTitle;
+    const apply = () => {
+      if (document.title !== title) document.title = title;
+    };
+    apply();
+    const observer = new MutationObserver(apply);
+    observer.observe(document.head, { subtree: true, childList: true, characterData: true });
+    return () => observer.disconnect();
   }, [locale, pathname, t]);
 
   return null;
