@@ -2,7 +2,12 @@ import type { Locale } from "@/lib/i18n/locale";
 
 export type LumenBrand = "all" | "samsung" | "xiaomi" | "others";
 
-export const LUMEN_BRANDS: LumenBrand[] = ["all", "samsung", "xiaomi", "others"];
+export const LUMEN_BRANDS: LumenBrand[] = [
+  "all",
+  "samsung",
+  "xiaomi",
+  "others",
+];
 
 export type LumenStep = { id: string; text: string };
 
@@ -17,7 +22,6 @@ export type LumenBrandGuide = {
 
 export type LumenAndroidMessages = {
   hero: {
-    platform: string;
     bannerAlt: string;
     lead: string;
     version: string;
@@ -25,7 +29,9 @@ export type LumenAndroidMessages = {
     download: string;
     soon: string;
     soonNote: string;
-    iphone: string;
+    requirement: string;
+    apkTop: string;
+    apkTopSoon: string;
   };
   desktop: {
     title: string;
@@ -43,10 +49,6 @@ export type LumenAndroidMessages = {
     title: string;
     labels: Record<"home" | "day" | "meds" | "clinical", string>;
     alt: string;
-  };
-  before: {
-    title: string;
-    cards: { title: string; body: string; tone?: "warn" }[];
   };
   install: {
     title: string;
@@ -68,6 +70,7 @@ export type LumenAndroidMessages = {
     title: string;
     lead: string;
     steps: string[];
+    footnote: string;
     conflict: string;
     conflictLink: string;
   };
@@ -94,256 +97,254 @@ export type LumenAndroidMessages = {
 
 const pt: LumenAndroidMessages = {
   hero: {
-    platform: "para Android",
-    bannerAlt: "Celular com a tela Início do Lumen encaixado na onda teal do símbolo, com o aviãozinho laranja ao lado",
-    lead: "Rotina, humor, foco, remédios e sono num lugar só, com um resumo pronto para levar à consulta. Tudo fica no seu celular.",
+    bannerAlt:
+      "Celular com a tela Início do Lumen encaixado na onda teal do símbolo, com o aviãozinho laranja ao lado",
+    lead: "O Lumen junta num lugar só a sua rotina, o humor, o foco, os remédios e o sono. Na hora da consulta, ele monta um resumo com o que você registrou, e tudo fica guardado no seu celular.",
     version: "Versão {version} · {date}",
     pendingVersion: "Versão {version} · em breve",
-    download: "Baixar o APK",
+    download: "Baixar o APK do Lumen para Android",
     soon: "Em breve",
-    soonNote: "O APK ainda não foi publicado. Esta página muda sozinha quando ele sair.",
-    iphone: "Tem iPhone? Baixe na App Store",
+    soonNote:
+      "O arquivo ainda não foi publicado. Quando sair, o botão passa a funcionar aqui mesmo.",
+    requirement: "Funciona no Android 8.0 ou mais novo.",
+    apkTop: "Baixar para",
+    apkTopSoon: "Em breve para",
   },
   desktop: {
     title: "Ou abra no celular",
-    body: "Aponte a câmera do celular Android para o QR. Ele abre esta página lá, com o passo a passo.",
+    body: "Aponte a câmera do seu Android para o código e esta página abre no celular, junto com o passo a passo da instalação.",
     qrAlt: "QR code com o endereço desta página",
   },
   ios: {
-    title: "No iPhone, o Lumen sai pela App Store",
-    body: "Este APK é só para Android. No iPhone, a instalação e as atualizações vêm pela loja da Apple.",
-    cta: "Abrir na App Store",
-    noLink: "O link da App Store entra aqui em breve. Por enquanto, procure “Lumen” na App Store.",
-    androidAnyway: "Ver o tutorial do Android",
+    title: "No iPhone, o Lumen está na App Store",
+    body: "Este arquivo é só para Android. No iPhone, você instala o app e recebe as atualizações pela própria loja da Apple.",
+    cta: "Baixar na App Store",
+    noLink:
+      "O link da App Store entra aqui em breve. Por enquanto, procure por “Lumen” na App Store.",
+    androidAnyway: "Ver como instalar no Android",
   },
   screens: {
     title: "Por dentro do app",
-    labels: { home: "Início", day: "Dia", meds: "Remédios", clinical: "Pasta clínica" },
+    labels: {
+      home: "Início",
+      day: "Dia",
+      meds: "Remédios",
+      clinical: "Pasta clínica",
+    },
     alt: "Tela {screen} do Lumen",
-  },
-  before: {
-    title: "Antes de baixar",
-    cards: [
-      {
-        title: "Fica no seu celular",
-        body: "O que você registra fica só no aparelho. O Lumen não pede conta e não manda nada para a nuvem.",
-      },
-      {
-        title: "Atualize por cima",
-        body: "Quando sair versão nova, instale por cima, sem desinstalar. Desinstalar apaga os seus dados.",
-        tone: "warn",
-      },
-      {
-        title: "Android 8.0 ou mais novo",
-        body: "Em versões mais antigas do Android, o Lumen não roda.",
-      },
-    ],
   },
   install: {
     title: "Como instalar",
-    lead: "Escolha a marca do seu celular. Os nomes dos botões mudam um pouco entre versões do Android, então procure o botão com o nome igual ou parecido.",
+    lead: "Escolha a marca do seu celular para ver o passo a passo. Os nomes dos botões podem mudar um pouco de uma versão do Android para outra, então, se não achar o nome exato, procure por um parecido.",
     tabsLabel: "Marca do celular",
     detected: "Parece ser o seu",
     stepsLabel: "Passo a passo",
     steps: {
       download:
-        "Toque em “Baixar o APK”. O Chrome pode avisar que o arquivo pode ser perigoso: toque em “Baixar mesmo assim”. Esse aviso aparece para todo APK baixado fora da loja.",
-      open: "Abra o arquivo pela notificação de download ou pelo app Arquivos, na pasta Downloads.",
+        "Toque no botão “Baixar para Android”, no topo desta página. Como o arquivo vem de fora da loja, o Chrome pode avisar que ele é perigoso. Nesse caso, toque em “Baixar mesmo assim”.",
+      open: "Quando o download terminar, abra o arquivo pela notificação ou pelo app Arquivos, na pasta Downloads.",
       allow:
-        "Se o Android disser que não pode instalar apps dessa origem, toque em “Configurações”, ligue “Permitir desta fonte” (ou parecido) e volte.",
-      install: "Toque em “Instalar”.",
+        "Se o Android disser que não pode instalar apps dessa origem, toque em “Configurações”, ative a opção “Permitir desta fonte” e volte para a instalação.",
+      install: "Toque em “Instalar” e espere a instalação terminar.",
       protect:
-        "Se o Play Protect mostrar “App desconhecido” ou “Instalação bloqueada”, toque em “Mais detalhes” e depois em “Instalar mesmo assim”. O aviso aparece porque o app não veio da Play Store. Para conferir o arquivo, compare com o SHA-256 publicado aqui.",
-      done: "Pronto. Se quiser, desligue de novo o “Permitir desta fonte” do Chrome.",
+        "Se o Play Protect mostrar “App desconhecido” ou “Instalação bloqueada”, toque em “Mais detalhes” e depois em “Instalar mesmo assim”. O aviso aparece porque o app não veio da Play Store.",
+      done: "Pronto, o Lumen já está na sua lista de apps. Se quiser, você pode desativar de novo a opção “Permitir desta fonte” do Chrome.",
     },
     brands: {
       all: {
         label: "Todos os Android",
-        intro: "O caminho padrão, com o Chrome. Serve para quase todo celular.",
+        intro:
+          "Este é o caminho padrão, usando o Chrome, e funciona na maioria dos celulares.",
       },
       samsung: {
         label: "Samsung",
-        intro: "Nos Galaxy com One UI, tem um passo a mais antes de começar.",
+        intro:
+          "Nos celulares Galaxy, confira uma configuração de segurança da Samsung antes de começar.",
         before: [
           {
             id: "autoblocker",
-            text: "Confira o Bloqueador automático. Em alguns Galaxy ele vem ligado e impede qualquer instalação de fora da loja. Vá em Configurações › Segurança e privacidade › Bloqueador automático e desligue. Depois de instalar o Lumen, ligue de novo se quiser.",
+            text: "Em Configurações › Segurança e privacidade, veja se o Bloqueador automático está ligado. Quando está, ele impede a instalação de qualquer app de fora da loja. Desligue, instale o Lumen e, se quiser, ligue de novo depois.",
           },
         ],
-        open: "Abra o arquivo pela notificação de download ou em Meus arquivos › Downloads.",
+        open: "Quando o download terminar, abra o arquivo pela notificação ou pelo app Meus arquivos, na pasta Downloads.",
       },
       xiaomi: {
         label: "Xiaomi, Redmi e POCO",
-        intro: "No HyperOS e no MIUI, o sistema faz uma verificação própria antes de instalar.",
-        open: "Abra o arquivo pela notificação de download ou pelo Gerenciador de arquivos › Downloads.",
+        intro:
+          "No HyperOS e no MIUI, o próprio sistema faz uma verificação antes de instalar o app.",
+        open: "Quando o download terminar, abra o arquivo pela notificação ou pelo Gerenciador de arquivos, na pasta Downloads.",
         afterInstall: [
           {
             id: "scan",
-            text: "O sistema roda uma verificação de segurança e pode mostrar uma contagem regressiva. Espere terminar e toque em “Continuar” ou “Instalar mesmo assim”.",
+            text: "A Xiaomi vai rodar uma verificação de segurança, que às vezes mostra uma contagem regressiva. Espere até o fim e toque em “Continuar” ou em “Instalar mesmo assim”.",
           },
         ],
         note: {
-          title: "Se o sistema pedir mais",
-          body: "Em alguns aparelhos, a Xiaomi pede login na conta Xiaomi para liberar instalação de fonte desconhecida, ou pede para desligar o “Modo de segurança” nas configurações de privacidade. Faça só o que ele pedir para instalar o Lumen. As outras proteções podem ficar como estão.",
+          title: "Se a Xiaomi pedir mais alguma coisa",
+          body: "Alguns aparelhos pedem que você entre na conta Xiaomi para liberar a instalação, ou que desative o “Modo de segurança” nas configurações de privacidade. Faça só o que o sistema pedir para instalar o Lumen; as outras proteções podem continuar como estão.",
         },
       },
       others: {
         label: "Motorola, Pixel e outros",
-        intro: "Motorola, Google Pixel e a maioria das outras marcas seguem o caminho padrão, sem passo extra.",
+        intro:
+          "Na Motorola, no Google Pixel e na maioria das outras marcas, o caminho é o padrão, sem nenhum passo a mais.",
       },
     },
   },
   update: {
     title: "Como atualizar",
-    lead: "Quando sair versão nova, o Lumen avisa e abre esta página.",
+    lead: "Quando sair uma versão nova, o próprio Lumen avisa e abre esta página.",
     steps: [
-      "Baixe o APK novo aqui.",
-      "Instale por cima, sem desinstalar. Seus dados continuam lá.",
+      "Baixe o APK novo pelo botão do topo desta página.",
+      "Instale por cima da versão que já está no celular.*",
     ],
-    conflict: "Se aparecer “conflito com um pacote existente”, veja",
+    footnote:
+      "* Não precisa desinstalar antes. Se você desinstalar, o Android apaga junto tudo o que estava salvo no Lumen.",
+    conflict:
+      "Se aparecer a mensagem “conflito com um pacote existente”, veja em",
     conflictLink: "Problemas comuns",
   },
   problems: {
     title: "Problemas comuns",
     items: [
       {
-        q: "“App não instalado” ou “conflito com um pacote existente”",
-        a: "Já existe um Lumen no celular assinado de outro jeito, por exemplo um que veio da Play Store. Para trocar, desinstale o outro antes, e isso apaga os dados. Antes de desinstalar, abra o Lumen e vá em Ajustes › Exportar dados.",
+        q: "Preciso desinstalar o Lumen para atualizar?",
+        a: "Não. Basta instalar a versão nova por cima da antiga. Se você desinstalar, o Android apaga junto tudo o que estava salvo no app.",
+      },
+      {
+        q: "Apareceu “App não instalado” ou “conflito com um pacote existente”",
+        a: "Isso acontece quando já existe no celular um Lumen que veio de outro lugar, como a Play Store. Para trocar por este, é preciso desinstalar o outro primeiro, o que apaga os dados dele. Por isso, antes de desinstalar, abra o Lumen e use Ajustes › Exportar dados.",
       },
       {
         q: "O download saiu como .bin ou sem extensão",
-        a: "Baixe de novo pelo Chrome. O navegador interno de outros apps, como Instagram e WhatsApp, costuma estragar o arquivo. Copie o link desta página e abra no Chrome.",
+        a: "Isso costuma acontecer quando a página é aberta dentro de outro app, como o Instagram ou o WhatsApp. Copie o link desta página, abra no Chrome e baixe de novo por lá.",
       },
       {
-        q: "O Play Protect removeu o app depois",
-        a: "Instale de novo pelo passo a passo. Quando o aviso aparecer, escolha manter o app.",
+        q: "O Play Protect removeu o app depois de instalado",
+        a: "Instale de novo seguindo o passo a passo e, quando o aviso aparecer, escolha manter o app.",
       },
       {
-        q: "Meu Android é anterior ao 8.0",
-        a: "O Lumen não roda nesse aparelho. Ele precisa do Android 8.0 ou mais novo.",
+        q: "Meu Android é mais antigo que o 8.0",
+        a: "Nesse caso o Lumen não vai funcionar, porque ele precisa do Android 8.0 ou de uma versão mais nova.",
       },
       {
-        q: "Não aparece o botão de instalar",
-        a: "Na Samsung, confira o Bloqueador automático. Na Xiaomi, o Modo de segurança. Os dois estão nas abas de Como instalar.",
+        q: "O botão de instalar não aparece",
+        a: "Na Samsung, confira se o Bloqueador automático está desligado. Na Xiaomi, veja o Modo de segurança. Os dois casos estão explicados nas abas de Como instalar.",
       },
     ],
   },
   verify: {
     title: "Verificar o arquivo",
-    lead: "Quer ter certeza de que o APK baixado é o mesmo publicado aqui? Compare o SHA-256 dele com este.",
+    lead: "Se quiser confirmar que o APK que você baixou é o mesmo publicado aqui, compare o código SHA-256 dele com o código abaixo.",
     hashLabel: "SHA-256 da versão {version}",
-    commandLead: "No computador, rode o comando na pasta onde o APK foi salvo:",
+    commandLead:
+      "No computador, abra o terminal na pasta onde o arquivo foi salvo e rode o comando do seu sistema:",
     linux: "Linux",
     mac: "macOS",
-    pending: "O SHA-256 aparece aqui quando o APK for publicado.",
+    pending: "O código aparece aqui assim que o APK for publicado.",
   },
   notes: { title: "Novidades da versão {version}" },
   footer: {
-    madeBy: "Lumen é um app do Prism.",
+    madeBy: "O Lumen é um app do Prism.",
     privacy: "Política de privacidade do Lumen",
     notMedical:
-      "O Lumen não é dispositivo médico. Ele organiza o que você registra e não substitui a orientação de quem cuida de você.",
+      "O Lumen não é um dispositivo médico. Ele ajuda você a organizar o que registra, mas não substitui a orientação de quem cuida da sua saúde.",
   },
 };
 
 const en: LumenAndroidMessages = {
   hero: {
-    platform: "for Android",
-    bannerAlt: "Phone showing Lumen's Home screen, tucked into the teal wave of the logo, with the orange paper plane beside it",
-    lead: "Routine, mood, focus, meds and sleep in one place, with a summary ready to take to your appointment. Everything stays on your phone.",
+    bannerAlt:
+      "Phone showing Lumen's Home screen, tucked into the teal wave of the logo, with the orange paper plane beside it",
+    lead: "Lumen keeps your routine, mood, focus, meds and sleep in one place. When it's time for an appointment, it puts together a summary of what you logged, and all of it stays on your phone.",
     version: "Version {version} · {date}",
     pendingVersion: "Version {version} · coming soon",
-    download: "Download the APK",
+    download: "Download the Lumen APK for Android",
     soon: "Coming soon",
-    soonNote: "The APK isn't out yet. This page updates on its own when it is.",
-    iphone: "On iPhone? Get it on the App Store",
+    soonNote:
+      "The file hasn't been published yet. Once it is, this button starts working right here.",
+    requirement: "Works on Android 8.0 or newer.",
+    apkTop: "Download for",
+    apkTopSoon: "Coming soon for",
   },
   desktop: {
     title: "Or open it on your phone",
-    body: "Point your Android phone's camera at the QR code. It opens this page there, with the steps.",
+    body: "Point your Android phone's camera at the code and this page opens there, along with the install steps.",
     qrAlt: "QR code with this page's address",
   },
   ios: {
-    title: "On iPhone, Lumen comes from the App Store",
-    body: "This APK is Android only. On iPhone, you install and update through Apple's store.",
-    cta: "Open in the App Store",
-    noLink: "The App Store link lands here soon. For now, search for “Lumen” on the App Store.",
-    androidAnyway: "See the Android guide",
+    title: "On iPhone, Lumen is on the App Store",
+    body: "This file is for Android only. On iPhone, you install the app and get updates through Apple's own store.",
+    cta: "Download on the App Store",
+    noLink:
+      "The App Store link will be here soon. For now, search for “Lumen” on the App Store.",
+    androidAnyway: "See how to install on Android",
   },
   screens: {
     title: "Inside the app",
-    labels: { home: "Home", day: "Day", meds: "Meds", clinical: "Clinical folder" },
+    labels: {
+      home: "Home",
+      day: "Day",
+      meds: "Meds",
+      clinical: "Clinical folder",
+    },
     alt: "Lumen's {screen} screen",
-  },
-  before: {
-    title: "Before you download",
-    cards: [
-      {
-        title: "It stays on your phone",
-        body: "What you log stays on the device. Lumen doesn't ask for an account and sends nothing to the cloud.",
-      },
-      {
-        title: "Update over the top",
-        body: "When a new version comes out, install it over the current one. Don't uninstall: that erases your data.",
-        tone: "warn",
-      },
-      {
-        title: "Android 8.0 or newer",
-        body: "Lumen doesn't run on older Android versions.",
-      },
-    ],
   },
   install: {
     title: "How to install",
-    lead: "Pick your phone's brand. Button names change a bit between Android versions, so look for the same or a similar name.",
+    lead: "Pick your phone's brand to see the steps. Button names can change a little from one Android version to another, so if you can't find the exact name, look for a similar one.",
     tabsLabel: "Phone brand",
     detected: "Looks like yours",
     stepsLabel: "Steps",
     steps: {
       download:
-        "Tap “Download the APK”. Chrome may warn that the file might be harmful: tap “Download anyway”. That warning shows up for every APK downloaded outside the store.",
-      open: "Open the file from the download notification or from the Files app, in Downloads.",
+        "Tap the “Download for Android” button at the top of this page. Since the file comes from outside the store, Chrome may warn that it's harmful. If it does, tap “Download anyway”.",
+      open: "When the download finishes, open the file from the notification or from the Files app, in the Downloads folder.",
       allow:
-        "If Android says it can't install apps from this source, tap “Settings”, turn on “Allow from this source” (or similar) and go back.",
-      install: "Tap “Install”.",
+        "If Android says it can't install apps from this source, tap “Settings”, turn on “Allow from this source” and go back to the install.",
+      install: "Tap “Install” and wait for it to finish.",
       protect:
-        "If Play Protect shows “Unknown app” or “Install blocked”, tap “More details” and then “Install anyway”. The warning shows up because the app didn't come from the Play Store. To check the file, compare it with the SHA-256 published here.",
-      done: "Done. If you want, turn Chrome's “Allow from this source” back off.",
+        "If Play Protect shows “Unknown app” or “Install blocked”, tap “More details” and then “Install anyway”. The warning shows up because the app didn't come from the Play Store.",
+      done: "That's it, Lumen is now in your app list. If you want, you can turn Chrome's “Allow from this source” back off.",
     },
     brands: {
       all: {
         label: "All Android",
-        intro: "The standard path, using Chrome. Works on almost every phone.",
+        intro:
+          "This is the standard path, using Chrome, and it works on most phones.",
       },
       samsung: {
         label: "Samsung",
-        intro: "Galaxy phones with One UI have one extra step before you start.",
+        intro:
+          "On Galaxy phones, check one of Samsung's security settings before you start.",
         before: [
           {
             id: "autoblocker",
-            text: "Check Auto Blocker. Some Galaxy phones ship with it on, and it blocks any install from outside the store. Go to Settings › Security and privacy › Auto Blocker and turn it off. Once Lumen is installed, turn it back on if you want.",
+            text: "In Settings › Security and privacy, see whether Auto Blocker is on. When it is, it blocks any app from outside the store. Turn it off, install Lumen and, if you want, turn it back on afterwards.",
           },
         ],
-        open: "Open the file from the download notification or in My Files › Downloads.",
+        open: "When the download finishes, open the file from the notification or from the My Files app, in the Downloads folder.",
       },
       xiaomi: {
         label: "Xiaomi, Redmi and POCO",
-        intro: "On HyperOS and MIUI, the system runs its own check before installing.",
-        open: "Open the file from the download notification or in File Manager › Downloads.",
+        intro:
+          "On HyperOS and MIUI, the system runs its own check before installing the app.",
+        open: "When the download finishes, open the file from the notification or from File Manager, in the Downloads folder.",
         afterInstall: [
           {
             id: "scan",
-            text: "The system runs a security scan and may show a countdown. Wait for it to finish and tap “Continue” or “Install anyway”.",
+            text: "Xiaomi will run a security scan that sometimes shows a countdown. Wait until it ends and tap “Continue” or “Install anyway”.",
           },
         ],
         note: {
-          title: "If the system asks for more",
-          body: "On some phones, Xiaomi asks you to sign in to a Xiaomi account to allow installs from unknown sources, or to turn off “Security mode” in the privacy settings. Do only what it asks to install Lumen. Your other protections can stay as they are.",
+          title: "If Xiaomi asks for something else",
+          body: "Some phones ask you to sign in to a Xiaomi account to allow the install, or to turn off “Security mode” in the privacy settings. Do only what the system asks to install Lumen; your other protections can stay as they are.",
         },
       },
       others: {
         label: "Motorola, Pixel and others",
-        intro: "Motorola, Google Pixel and most other brands follow the standard path, no extra step.",
+        intro:
+          "On Motorola, Google Pixel and most other brands, you follow the standard path with no extra steps.",
       },
     },
   },
@@ -351,56 +352,67 @@ const en: LumenAndroidMessages = {
     title: "How to update",
     lead: "When a new version comes out, Lumen lets you know and opens this page.",
     steps: [
-      "Download the new APK here.",
-      "Install it over the top, without uninstalling. Your data stays put.",
+      "Download the new APK with the button at the top of this page.",
+      "Install it over the version that's already on your phone.*",
     ],
-    conflict: "If you see “conflicts with an existing package”, check",
+    footnote:
+      "* You don't need to uninstall first. If you do uninstall, Android deletes everything that was saved in Lumen along with it.",
+    conflict:
+      "If you see the message “conflicts with an existing package”, check",
     conflictLink: "Common problems",
   },
   problems: {
     title: "Common problems",
     items: [
       {
-        q: "“App not installed” or “conflicts with an existing package”",
-        a: "There's already a Lumen on the phone signed a different way, for example one from the Play Store. To switch, uninstall the other one first, and that erases its data. Before uninstalling, open Lumen and go to Settings › Export data.",
+        q: "Do I need to uninstall Lumen to update it?",
+        a: "No. Just install the new version over the old one. If you uninstall, Android deletes everything that was saved in the app along with it.",
+      },
+      {
+        q: "I got “App not installed” or “conflicts with an existing package”",
+        a: "This happens when there's already a Lumen on the phone that came from somewhere else, like the Play Store. To switch to this one, you have to uninstall the other first, which deletes its data. So before you uninstall, open Lumen and use Settings › Export data.",
       },
       {
         q: "The download came out as .bin or with no extension",
-        a: "Download it again in Chrome. In-app browsers, like Instagram's and WhatsApp's, often break the file. Copy this page's link and open it in Chrome.",
+        a: "This usually happens when the page is opened inside another app, like Instagram or WhatsApp. Copy this page's link, open it in Chrome and download it again there.",
       },
       {
-        q: "Play Protect removed the app later",
-        a: "Install it again with the steps above. When the warning shows up, choose to keep the app.",
+        q: "Play Protect removed the app after I installed it",
+        a: "Install it again following the steps, and when the warning shows up, choose to keep the app.",
       },
       {
         q: "My Android is older than 8.0",
-        a: "Lumen doesn't run on that phone. It needs Android 8.0 or newer.",
+        a: "In that case Lumen won't work, because it needs Android 8.0 or a newer version.",
       },
       {
-        q: "There's no install button",
-        a: "On Samsung, check Auto Blocker. On Xiaomi, check Security mode. Both are covered in the How to install tabs.",
+        q: "The install button doesn't show up",
+        a: "On Samsung, check that Auto Blocker is off. On Xiaomi, check Security mode. Both cases are explained in the How to install tabs.",
       },
     ],
   },
   verify: {
     title: "Check the file",
-    lead: "Want to be sure the APK you downloaded is the one published here? Compare its SHA-256 with this one.",
+    lead: "If you want to confirm that the APK you downloaded is the one published here, compare its SHA-256 code with the one below.",
     hashLabel: "SHA-256 for version {version}",
-    commandLead: "On a computer, run this in the folder where the APK was saved:",
+    commandLead:
+      "On a computer, open the terminal in the folder where the file was saved and run the command for your system:",
     linux: "Linux",
     mac: "macOS",
-    pending: "The SHA-256 shows up here once the APK is published.",
+    pending: "The code shows up here as soon as the APK is published.",
   },
   notes: { title: "What's new in {version}" },
   footer: {
     madeBy: "Lumen is a Prism app.",
     privacy: "Lumen privacy policy",
     notMedical:
-      "Lumen isn't a medical device. It organizes what you log and doesn't replace advice from the people who care for you.",
+      "Lumen isn't a medical device. It helps you organize what you log, but it doesn't replace advice from the people who look after your health.",
   },
 };
 
-export const lumenAndroidMessages: Record<Locale, LumenAndroidMessages> = { en, pt };
+export const lumenAndroidMessages: Record<Locale, LumenAndroidMessages> = {
+  en,
+  pt,
+};
 
 export const fill = (template: string, values: Record<string, string>) =>
   template.replace(/\{(\w+)\}/g, (_, key: string) => values[key] ?? `{${key}}`);

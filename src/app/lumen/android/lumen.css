@@ -26,12 +26,18 @@
   --l-r-field: 18px;
   --l-r-panel: 36px;
 
+  --font-lumen: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", var(--font-roboto), Roboto, sans-serif;
+  --font-lumen-mono: ui-monospace, "SF Mono", SFMono-Regular, var(--font-roboto-mono), "Roboto Mono", monospace;
+  --font-display: var(--font-lumen);
+  --font-body: var(--font-lumen);
+  --font-mono: var(--font-lumen-mono);
+
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
   background: var(--l-bg);
   color: var(--l-text);
-  font-family: var(--font-body);
+  font-family: var(--font-lumen);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -134,17 +140,6 @@
   color: var(--l-text);
 }
 
-.lumen-hero__platform {
-  display: block;
-  margin-top: 0.9rem;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--l-muted);
-}
-
 .lumen-hero__lead {
   max-width: 40ch;
   margin-top: 1.5rem;
@@ -155,10 +150,6 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 1.5rem;
-}
-
-.lumen-hero__download {
-  width: 100%;
 }
 
 @media (min-width: 900px) {
@@ -196,50 +187,7 @@
   letter-spacing: 0.02em;
 }
 
-/* ─── Botão e links ─── */
-.lumen-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  width: 100%;
-  max-width: 24rem;
-  min-height: 56px;
-  padding: 0.9rem 1.75rem;
-  border: 0;
-  border-radius: var(--l-r-field);
-  background: var(--l-primary);
-  color: var(--l-on-primary);
-  font-family: var(--font-body);
-  font-size: 1.0625rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: transform 0.2s ease;
-}
-
-.lumen-cta:hover:not(:disabled) {
-  transform: translateY(-1px);
-}
-
-.lumen-cta:disabled {
-  border: 2px dashed var(--l-primary);
-  background: var(--l-primary-soft);
-  color: var(--l-primary-ink);
-  cursor: not-allowed;
-}
-
-.lumen-cta__meta {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 600;
-}
-
-@media (min-width: 640px) {
-  .lumen-cta {
-    width: auto;
-  }
-}
-
+/* ─── Links ─── */
 .lumen-link {
   align-items: center;
   min-height: 44px;
@@ -256,6 +204,74 @@
 
 .lumen-link:hover {
   text-decoration-thickness: 2px;
+}
+
+/* ─── Selos de download: App Store oficial + APK no mesmo formato ─── */
+.lumen-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.lumen-store__badge {
+  display: inline-flex;
+  border-radius: 9px;
+}
+
+.lumen-store__badge img {
+  display: block;
+  width: auto;
+  height: 48px;
+}
+
+.lumen-apk {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 48px;
+  padding: 0 1rem 0 0.75rem;
+  border: 1px solid #a6a6a6;
+  border-radius: 9px;
+  background: #000000;
+  color: #ffffff;
+  font-family: var(--font-lumen);
+  text-decoration: none;
+}
+
+.lumen-apk[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.lumen-apk__icon {
+  width: 1.6rem;
+  height: 1.6rem;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lumen-apk__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.lumen-apk__top {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.lumen-apk__name {
+  margin-top: 2px;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 /* ─── QR (computador) ─── */
@@ -337,26 +353,6 @@
   border: 1px solid var(--l-border);
   border-radius: var(--l-r-card);
   padding: clamp(1.25rem, 3.5vw, 2rem);
-}
-
-.lumen-card--warn {
-  background: var(--l-warn-soft);
-  border-color: transparent;
-}
-
-.lumen-card--warn .lumen-h3::before {
-  content: "";
-  display: inline-block;
-  width: 0.625rem;
-  height: 0.625rem;
-  margin-right: 0.5rem;
-  border-radius: 50%;
-  background: var(--l-warn);
-  vertical-align: 0.05em;
-}
-
-.lumen-card--warn .lumen-body {
-  color: var(--l-text);
 }
 
 .lumen-note {

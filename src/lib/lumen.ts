@@ -26,7 +26,7 @@ export const lumenPublished =
 
 export const LUMEN_ANDROID_PATH = "/lumen/android";
 
-export const LUMEN_APP_STORE_URL = "";
+export const LUMEN_APP_STORE_URL = "https://apps.apple.com/br/app/lumen-rotina-e-foco/id6818320308";
 
 export const LUMEN_PRIVACY_URL = "https://goobinexe.github.io/lumen-privacy/";
 
@@ -35,6 +35,7 @@ export const lumenAssets = {
   iconNight: withBase("/lumen/icon-foreground-night.png"),
   banner: withBase("/lumen/banner-2400.webp"),
   bannerSmall: withBase("/lumen/banner-1280.webp"),
+  appStoreBadge: withBase("/lumen/app-store-badge.svg"),
 };
 
 export type LumenScreenKey = "home" | "day" | "meds" | "clinical";

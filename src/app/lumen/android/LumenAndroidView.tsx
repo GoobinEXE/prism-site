@@ -41,19 +41,55 @@ const subscribeLocale = (onChange: () => void) => {
 
 const subscribeNothing = () => () => {};
 
-
-function DownloadButton({
-  label,
-  sizeLabel,
-}: {
-  label: string;
-  sizeLabel: string;
-}) {
+function AppStoreBadge({ alt }: { alt: string }) {
   return (
-    <a href={lumenRelease.apkUrl} className="lumen-cta" download>
-      <span>{label}</span>
-      <span className="lumen-cta__meta">{sizeLabel}</span>
+    <a href={LUMEN_APP_STORE_URL} className="lumen-store__badge" rel="noopener">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={lumenAssets.appStoreBadge} alt={alt} width={144} height={48} />
     </a>
+  );
+}
+
+function ApkBadge({
+  top,
+  label,
+  published,
+}: {
+  top: string;
+  label: string;
+  published: boolean;
+}) {
+  const content = (
+    <>
+      <svg viewBox="0 0 24 24" className="lumen-apk__icon" aria-hidden="true">
+        <path d="M12 3.5v11m0 0-4.5-4.5M12 14.5l4.5-4.5" />
+        <path d="M4.5 15.5v2.75A2.25 2.25 0 0 0 6.75 20.5h10.5a2.25 2.25 0 0 0 2.25-2.25V15.5" />
+      </svg>
+      <span className="lumen-apk__text" aria-hidden="true">
+        <span className="lumen-apk__top">{top}</span>
+        <span className="lumen-apk__name">Android</span>
+      </span>
+    </>
+  );
+  return published ? (
+    <a
+      href={lumenRelease.apkUrl}
+      className="lumen-apk"
+      aria-label={label}
+      download
+    >
+      {content}
+    </a>
+  ) : (
+    <span
+      className="lumen-apk"
+      role="link"
+      aria-disabled="true"
+      aria-label={label}
+      aria-describedby="lumen-soon"
+    >
+      {content}
+    </span>
   );
 }
 
@@ -97,24 +133,9 @@ export function LumenAndroidView({ qr }: LumenAndroidViewProps) {
 
   const kind = device?.kind ?? null;
 
-  const download = lumenPublished ? (
-    <DownloadButton label={t.hero.download} sizeLabel={sizeLabel} />
-  ) : (
-    <>
-      <button
-        type="button"
-        className="lumen-cta"
-        disabled
-        aria-describedby="lumen-soon"
-      >
-        <span>{t.hero.download}</span>
-        <span className="lumen-cta__meta">{t.hero.soon}</span>
-      </button>
-      <p id="lumen-soon" className="lumen-body lumen-muted mt-3 max-w-[40ch]">
-        {t.hero.soonNote}
-      </p>
-    </>
-  );
+  const apkLabel = lumenPublished
+    ? `${t.hero.download} (${sizeLabel})`
+    : `${t.hero.download}, ${t.hero.soon.toLowerCase()}`;
 
   return (
     <div className="lumen" lang={localeHtmlLang[locale]}>
@@ -135,8 +156,7 @@ export function LumenAndroidView({ qr }: LumenAndroidViewProps) {
         <div className="lumen-wrap lumen-hero__content">
           <div className="lumen-hero__intro">
             <h1 id="lumen-title" className="lumen-hero__title">
-              <span className="lumen-hero__name">Lumen</span>{" "}
-              <span className="lumen-hero__platform">{t.hero.platform}</span>
+              <span className="lumen-hero__name">Lumen</span>
             </h1>
             <p className="lumen-lead lumen-hero__lead">{t.hero.lead}</p>
             <p className="lumen-badge mt-5">{versionLabel}</p>
@@ -149,13 +169,7 @@ export function LumenAndroidView({ qr }: LumenAndroidViewProps) {
                 <p className="lumen-body mt-2">{t.ios.body}</p>
                 <div className="mt-5">
                   {LUMEN_APP_STORE_URL ? (
-                    <a
-                      href={LUMEN_APP_STORE_URL}
-                      className="lumen-cta"
-                      rel="noopener"
-                    >
-                      {t.ios.cta}
-                    </a>
+                    <AppStoreBadge alt={t.ios.cta} />
                   ) : (
                     <p className="lumen-body lumen-muted">{t.ios.noLink}</p>
                   )}
@@ -166,7 +180,26 @@ export function LumenAndroidView({ qr }: LumenAndroidViewProps) {
               </div>
             ) : (
               <div className="lumen-hero__actions">
-                <div className="lumen-hero__download">{download}</div>
+                <div>
+                  <div className="lumen-badges">
+                    <ApkBadge
+                      top={lumenPublished ? t.hero.apkTop : t.hero.apkTopSoon}
+                      label={apkLabel}
+                      published={lumenPublished}
+                    />
+                    {LUMEN_APP_STORE_URL ? (
+                      <AppStoreBadge alt={t.ios.cta} />
+                    ) : null}
+                  </div>
+                  <p
+                    id="lumen-soon"
+                    className="lumen-body lumen-muted mt-4 max-w-[44ch]"
+                  >
+                    {lumenPublished
+                      ? `${sizeLabel} · ${t.hero.requirement}`
+                      : `${t.hero.soonNote} ${t.hero.requirement}`}
+                  </p>
+                </div>
                 {kind !== "android" ? (
                   <div className="lumen-qr">
                     <svg
@@ -191,18 +224,8 @@ export function LumenAndroidView({ qr }: LumenAndroidViewProps) {
                     </div>
                   </div>
                 ) : null}
-                {LUMEN_APP_STORE_URL ? (
-                  <a
-                    href={LUMEN_APP_STORE_URL}
-                    className="lumen-link inline-flex"
-                    rel="noopener"
-                  >
-                    {t.hero.iphone}
-                  </a>
-                ) : null}
               </div>
             )}
-
           </div>
         </div>
       </section>
@@ -236,29 +259,6 @@ export function LumenAndroidView({ qr }: LumenAndroidViewProps) {
           </div>
         </section>
       ) : null}
-
-      <section className="lumen-section" aria-labelledby="lumen-before">
-        <div className="lumen-wrap">
-          <h2 id="lumen-before" className="lumen-title">
-            {t.before.title}
-          </h2>
-          <ul className="mt-8 grid gap-4 md:grid-cols-3">
-            {t.before.cards.map((card) => (
-              <li
-                key={card.title}
-                className={
-                  card.tone === "warn"
-                    ? "lumen-card lumen-card--warn"
-                    : "lumen-card"
-                }
-              >
-                <h3 className="lumen-h3">{card.title}</h3>
-                <p className="lumen-body mt-2">{card.body}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
 
       <section
         id="instalar"
@@ -302,7 +302,8 @@ export function LumenAndroidView({ qr }: LumenAndroidViewProps) {
                 </li>
               ))}
             </ol>
-            <p className="lumen-body mt-6">
+            <p className="lumen-body lumen-muted mt-6">{t.update.footnote}</p>
+            <p className="lumen-body mt-4">
               {t.update.conflict}{" "}
               <a href="#problemas" className="lumen-link">
                 {t.update.conflictLink}
