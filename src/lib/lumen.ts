@@ -35,12 +35,20 @@ export const lumenAssets = {
   iconNight: withBase("/lumen/icon-foreground-night.png"),
   banner: withBase("/lumen/banner-2400.webp"),
   bannerSmall: withBase("/lumen/banner-1280.webp"),
-  appStoreBadge: withBase("/lumen/app-store-badge.svg"),
+  appStoreBadge: {
+    pt: withBase("/lumen/app-store-badge-pt.svg"),
+    en: withBase("/lumen/app-store-badge-en.svg"),
+  },
 };
 
 export type LumenScreenKey = "home" | "day" | "meds" | "clinical";
 
-export const lumenScreens: Partial<Record<LumenScreenKey, string>> = {};
+export const lumenScreens: Partial<Record<LumenScreenKey, string>> = {
+  home: "inicio.webp",
+  day: "dia.webp",
+  meds: "remedios.webp",
+  clinical: "pasta-clinica.webp",
+};
 
 export const lumenScreenUrl = (key: LumenScreenKey) => {
   const file = lumenScreens[key];

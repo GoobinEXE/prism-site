@@ -22,14 +22,9 @@ O script calcula tamanho e SHA-256, atualiza `latest.json` e imprime os comandos
 
 O banner do topo é o cabeçalho da App Store do Lumen (`Design/store/app-store/cabecalho.png` no repo do app), exportado em `banner-2400.webp` e `banner-1280.webp` (`sips -Z` + `cwebp -q 82`). O fundo `#F6F1DE` da arte é o mesmo do hero, então as bordas somem. Mudou a arte, exporte de novo com o mesmo nome.
 
-## Prints do app (faltam)
+## Prints do app
 
-Moldura de celular 9:19,5. Salve em `screens/` e registre o nome do arquivo em `lumenScreens` (`src/lib/lumen.ts`). Sem arquivo, a seção "Por dentro do app" não aparece.
-
-- [ ] Início (`home`)
-- [ ] Dia (`day`)
-- [ ] Remédios (`meds`)
-- [ ] Pasta clínica (`clinical`)
+As telas Início, Dia, Remédios e Pasta clínica em `screens/` vêm das capturas da App Store (`Design/store/app-store/telas` no repo do app, 1320×2868), reduzidas com `sips -Z 1180` e convertidas com `cwebp -q 80`. Os nomes estão em `lumenScreens` (`src/lib/lumen.ts`). Mudou a tela no app, exporte de novo com o mesmo nome.
 
 ## Prints do tutorial (opcionais)
 
@@ -38,3 +33,7 @@ Salve em `tutorial/` e registre em `lumenTutorialImages` (`src/lib/lumen.ts`) co
 Marcas: `all`, `samsung`, `xiaomi`, `others`. Passos: `autoblocker` (Samsung), `download`, `open`, `allow`, `install`, `scan` (Xiaomi), `protect`, `done`.
 
 Sem imagem, o passo aparece só em texto.
+
+## Selos da App Store
+
+`app-store-badge-pt.svg` e `app-store-badge-en.svg` são os selos oficiais da Apple, sem alteração, baixados de `toolbox.marketingtools.apple.com/api/badges/download-on-the-app-store/black/<pt-br|en-us>`. A página usa o selo do idioma ativo. O selo do APK ao lado é desenhado no CSS (`.lumen-apk`) no mesmo formato.
