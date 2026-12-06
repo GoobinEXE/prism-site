@@ -1,9 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { CopyTerminal } from "@/components/CopyTerminal";
 import { ChamberLink } from "@/components/ChamberLink";
 import { ProjectLinks } from "@/components/ProjectLinks";
 import { useLocale } from "@/components/LocaleProvider";
+import { LUMEN_ANDROID_PATH } from "@/lib/lumen";
 
 export function WorkView() {
   const { t } = useLocale();
@@ -48,7 +50,15 @@ export function WorkView() {
                   </li>
                 ))}
               </ul>
-              <ProjectLinks project="lumen" className="mt-6" />
+              <div className="mt-6 flex flex-wrap items-center gap-2">
+                <Link
+                  href={LUMEN_ANDROID_PATH}
+                  className="btn btn-primary min-h-10! px-3.5! py-2! text-sm!"
+                >
+                  {w.lumenCta}
+                </Link>
+                <ProjectLinks project="lumen" />
+              </div>
             </article>
 
             <article className="glass-spectrum rounded-lg p-6 md:p-8">

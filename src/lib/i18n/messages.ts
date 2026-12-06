@@ -65,6 +65,7 @@ export type Messages = {
     web: string;
     darkRoom: string;
     lumenTag: string;
+    lumenCta: string;
     lumenLead: string;
     lumenPoints: string[];
     rpgymLead: string;
@@ -288,6 +289,7 @@ const en: Messages = {
     web: "Web apps",
     darkRoom: "Dark Room",
     lumenTag: "Main project",
+    lumenCta: "Download Lumen",
     lumenLead:
       "An app for organizing your routine: focus blocks, a sleep diary and reports that are easy to share with the people helping you.",
     lumenPoints: [
@@ -613,6 +615,7 @@ const pt: Messages = {
     web: "Web apps",
     darkRoom: "Dark Room",
     lumenTag: "Projeto principal",
+    lumenCta: "Baixar o Lumen",
     lumenLead:
       "Um app para organizar a rotina: blocos de foco, diário de sono e relatórios fáceis de compartilhar com quem te acompanha.",
     lumenPoints: [
