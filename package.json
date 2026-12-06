@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "lint:brand": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/lint-brand.mjs",
-    "pdf:brand": "node scripts/build-brand-pdf.mjs"
+    "pdf:brand": "node scripts/build-brand-pdf.mjs",
+    "lumen:release": "node scripts/lumen-release.mjs"
   },
   "dependencies": {
     "gsap": "^3.15.0",

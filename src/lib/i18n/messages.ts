@@ -1,4 +1,8 @@
 import type { Locale } from "@/lib/i18n/locale";
+import {
+  lumenAndroidMessages,
+  type LumenAndroidMessages,
+} from "@/lib/i18n/lumenAndroid";
 
 export const NAV_KEYS = [
   "home",
@@ -208,6 +212,7 @@ export type Messages = {
   project: { newTab: string; newTabOf: string };
   fab: { aria: string; title: string };
   legacy: { moved: string };
+  lumenAndroid: LumenAndroidMessages;
   meta: {
     defaultTitle: string;
     titleTemplate: string;
@@ -523,6 +528,7 @@ const en: Messages = {
   },
   fab: { aria: "Open the contact page", title: "Quick contact" },
   legacy: { moved: "This page moved to" },
+  lumenAndroid: lumenAndroidMessages.en,
   meta: {
     defaultTitle: "Prism & Dark Room",
     titleTemplate: "%s · Prism",
@@ -534,6 +540,7 @@ const en: Messages = {
       "/brand-manual": "Brand Manual · Prism",
       "/behind-prism": "Behind Prism · Prism",
       "/contact": "Contact · Prism",
+      "/lumen/android": "Lumen for Android · Prism",
     },
   },
 };
@@ -849,6 +856,7 @@ const pt: Messages = {
   },
   fab: { aria: "Abrir página de contato", title: "Contato rápido" },
   legacy: { moved: "Esta página mudou para" },
+  lumenAndroid: lumenAndroidMessages.pt,
   meta: {
     defaultTitle: "Prism & Dark Room",
     titleTemplate: "%s · Prism",
@@ -860,6 +868,7 @@ const pt: Messages = {
       "/brand-manual": "Manual da Marca · Prism",
       "/behind-prism": "Por trás do Prism · Prism",
       "/contact": "Contato · Prism",
+      "/lumen/android": "Lumen para Android · Prism",
     },
   },
 };
