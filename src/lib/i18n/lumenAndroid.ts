@@ -45,11 +45,6 @@ export type LumenAndroidMessages = {
     noLink: string;
     androidAnyway: string;
   };
-  screens: {
-    title: string;
-    labels: Record<"home" | "day" | "meds" | "clinical", string>;
-    alt: string;
-  };
   install: {
     title: string;
     lead: string;
@@ -122,16 +117,6 @@ const pt: LumenAndroidMessages = {
     noLink:
       "O link da App Store entra aqui em breve. Por enquanto, procure por “Lumen” na App Store.",
     androidAnyway: "Ver como instalar no Android",
-  },
-  screens: {
-    title: "Por dentro do app",
-    labels: {
-      home: "Início",
-      day: "Dia",
-      meds: "Remédios",
-      clinical: "Pasta clínica",
-    },
-    alt: "Tela {screen} do Lumen",
   },
   install: {
     title: "Como instalar",
@@ -279,16 +264,6 @@ const en: LumenAndroidMessages = {
     noLink:
       "The App Store link will be here soon. For now, search for “Lumen” on the App Store.",
     androidAnyway: "See how to install on Android",
-  },
-  screens: {
-    title: "Inside the app",
-    labels: {
-      home: "Home",
-      day: "Day",
-      meds: "Meds",
-      clinical: "Clinical folder",
-    },
-    alt: "Lumen's {screen} screen",
   },
   install: {
     title: "How to install",
