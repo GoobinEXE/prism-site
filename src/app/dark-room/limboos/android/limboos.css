@@ -1,0 +1,523 @@
+/* LimboOS para Android: superfície Dark Room (tokens de [data-phase="dark-room"]) */
+
+.limbo {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  padding-top: var(--header-h);
+  color: var(--text-primary);
+}
+
+.limbo-wrap {
+  width: 100%;
+  max-width: 64rem;
+  margin-inline: auto;
+  padding-inline: var(--margin);
+}
+
+/* ─── Hero ─── */
+.limbo-hero {
+  padding-top: clamp(2.5rem, 6vw, 4rem);
+}
+
+.limbo-studio {
+  display: inline-flex;
+}
+
+.limbo-studio.clear-dark-room {
+  --dr-mark-h: 3rem;
+}
+
+@media (min-width: 768px) {
+  .limbo-studio.clear-dark-room {
+    --dr-mark-h: 3.5rem;
+  }
+}
+
+.limbo-hero__grid {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: 1rem;
+}
+
+@media (min-width: 900px) {
+  .limbo-hero__grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    column-gap: clamp(3rem, 6vw, 5rem);
+    align-items: start;
+  }
+
+  .limbo-hero__side {
+    padding-top: 3.25rem;
+  }
+}
+
+.limbo-tape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 30rem;
+  padding: 0.4rem 0.75rem;
+  background: #dadada;
+  color: #090a0c;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.limbo-hero__name {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.limbo-title-xl {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 10vw, 5.25rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: var(--title-tracking);
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.limbo-icon {
+  display: block;
+  width: clamp(3.25rem, 9vw, 4.5rem);
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  border-radius: 22%;
+  background: #161512 var(--limbo-icon) center / 150% no-repeat;
+}
+
+.limbo-icon--sm {
+  width: 2.75rem;
+}
+
+.limbo-hero__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+.limbo-banner {
+  margin: clamp(2.5rem, 6vw, 4rem) 0 0;
+  background: #141820;
+  box-shadow: var(--hard-shadow);
+}
+
+.limbo-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* ─── Bloco de versão (etiqueta de terminal) ─── */
+.limbo-term {
+  max-width: 30rem;
+  background: #000;
+  box-shadow: var(--hard-shadow);
+  font-family: var(--font-mono);
+}
+
+.limbo-term__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0.9rem;
+  background: #1a1c1f;
+  color: #dadada;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.limbo-term__rows {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 1rem 0.9rem 1.1rem;
+  font-size: 0.8125rem;
+}
+
+.limbo-term__rows > div {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.limbo-term__rows dt {
+  color: #8f9397;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.limbo-term__rows dd {
+  margin: 0;
+  color: #f0f0f2;
+}
+
+.limbo-term__rows .limbo-term__version {
+  color: var(--ink-orange);
+  font-weight: 700;
+}
+
+.limbo-term__cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 0.35em;
+  vertical-align: text-bottom;
+  background: #dadada;
+  animation: limbo-cursor 1.1s steps(1, end) infinite;
+}
+
+@keyframes limbo-cursor {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .limbo-term__cursor {
+    animation: none;
+  }
+}
+
+/* ─── Selo APK (formato do .lumen-apk, tokens da Dark Room) ─── */
+.limbo-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.limbo-apk {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 52px;
+  padding: 0 1.15rem 0 0.85rem;
+  border-radius: 0;
+  background: var(--cta-primary);
+  color: #ffffff;
+  box-shadow: var(--hard-shadow);
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+a.limbo-apk:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 #000;
+}
+
+.limbo-apk[aria-disabled="true"] {
+  background: #1a1c1f;
+  color: #8f9397;
+  cursor: not-allowed;
+}
+
+.limbo-apk__icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+.limbo-apk__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.limbo-apk__top {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.limbo-apk__name {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: var(--title-tracking);
+}
+
+.limbo-store__badge {
+  display: inline-flex;
+}
+
+.limbo-store__badge img {
+  display: block;
+  width: auto;
+  height: 52px;
+}
+
+/* ─── QR (computador) ─── */
+.limbo-qr {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.limbo-qr__code {
+  width: 6.5rem;
+  height: 6.5rem;
+  flex-shrink: 0;
+}
+
+.limbo-qr__bg {
+  fill: #f0f0f2;
+}
+
+.limbo-qr__fg {
+  fill: #090a0c;
+}
+
+/* ─── Tipografia ─── */
+.limbo-h3 {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+
+.limbo-lead {
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.limbo-body {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.limbo .limbo-muted {
+  color: var(--text-muted);
+}
+
+.limbo-link {
+  align-items: center;
+  min-height: 44px;
+  color: var(--text-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.limbo-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* ─── Seções e cartões ─── */
+.limbo-section {
+  padding-top: clamp(3.5rem, 8vw, 5.5rem);
+}
+
+.limbo-foot {
+  padding-bottom: clamp(3.5rem, 8vw, 6rem);
+}
+
+.limbo-card {
+  background: var(--glass) var(--grain-glass) 0 0 / var(--grain-size);
+  box-shadow: var(--hard-shadow);
+  padding: clamp(1.25rem, 3.5vw, 2rem);
+}
+
+.limbo-note {
+  background: var(--glass-elevated) var(--grain-elevated) 0 0 / var(--grain-size);
+  padding: 1rem 1.25rem;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+.limbo-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-top: 0.55rem;
+  flex-shrink: 0;
+  background: var(--text-muted);
+}
+
+/* ─── Abas por marca ─── */
+.limbo-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.limbo-tab {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.2rem;
+  min-height: 52px;
+  padding: 0.55rem 1.1rem;
+  background: #141820;
+  color: var(--text-primary);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.limbo-tab:hover {
+  background: #1a1c1f;
+}
+
+.limbo-tab[aria-selected="true"] {
+  background: #dadada;
+  color: #090a0c;
+}
+
+.limbo-tab__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.limbo-tab[aria-selected="true"] .limbo-tab__hint {
+  color: #090a0c;
+}
+
+@media (max-width: 479px) {
+  .limbo-tab {
+    flex: 1 1 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 0.75rem;
+    min-height: 48px;
+  }
+}
+
+/* ─── Passos ─── */
+.limbo-steps {
+  display: grid;
+  gap: 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.limbo-step {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: start;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+.limbo-step > div > p,
+.limbo-step > p {
+  padding-top: 0.45rem;
+}
+
+.limbo-step__num {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: #dadada;
+  color: #090a0c;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+/* ─── Prints do tutorial ─── */
+.limbo-phone {
+  aspect-ratio: 9 / 19.5;
+  width: 100%;
+  max-width: 12rem;
+  overflow: hidden;
+  background: #1a1c1f;
+  box-shadow: var(--hard-shadow);
+}
+
+.limbo-phone img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ─── Perguntas (details) ─── */
+.limbo-faq {
+  background: var(--glass) var(--grain-glass) 0 0 / var(--grain-size);
+}
+
+.limbo-faq > summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 0.9rem 3rem 0.9rem 1.25rem;
+  color: var(--text-primary);
+  font-weight: 600;
+  line-height: 1.4;
+  list-style: none;
+  cursor: pointer;
+}
+
+.limbo-faq > summary::-webkit-details-marker {
+  display: none;
+}
+
+.limbo-faq > summary::after {
+  content: "+";
+  position: absolute;
+  right: 1.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-mono);
+  font-size: 1.125rem;
+  color: var(--text-muted);
+}
+
+.limbo-faq[open] > summary::after {
+  content: "−";
+}
+
+.limbo-faq > p {
+  padding: 0 1.25rem 1.25rem;
+}
+
+/* ─── Terminal ─── */
+.limbo-terminal .terminal code {
+  white-space: normal;
+  word-break: break-all;
+}

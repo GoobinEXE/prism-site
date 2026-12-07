@@ -1,28 +1,12 @@
 import latest from "../../public/lumen/latest.json";
+import { isReleasePublished, type ReleaseManifest } from "@/lib/release";
 import { withBase } from "@/lib/site";
 
-export type LumenRelease = {
-  schema: number;
-  app: string;
-  version: string;
-  build: number;
-  releasedAt: string;
-  minAndroid: string;
-  minSdk: number;
-  minSupportedBuild: number;
-  apkUrl: string;
-  sizeBytes: number;
-  sha256: string;
-  pageUrl: string;
-  notes: { pt: string[]; en: string[] };
-};
+export type LumenRelease = ReleaseManifest;
 
 export const lumenRelease: LumenRelease = latest;
 
-export const lumenPublished =
-  /^https:\/\//.test(lumenRelease.apkUrl) &&
-  lumenRelease.sizeBytes > 0 &&
-  /^[0-9a-f]{64}$/i.test(lumenRelease.sha256);
+export const lumenPublished = isReleasePublished(lumenRelease);
 
 export const LUMEN_ANDROID_PATH = "/lumen/android";
 
@@ -52,16 +36,3 @@ export const lumenTutorialImageUrl = (key: string) => {
   const image = lumenTutorialImages[key];
   return image ? { src: withBase(`/lumen/tutorial/${image.file}`), alt: image.alt } : null;
 };
-
-export const formatMegabytes = (bytes: number, locale: "en" | "pt") =>
-  `${new Intl.NumberFormat(locale === "pt" ? "pt-BR" : "en-US", {
-    maximumFractionDigits: 1,
-  }).format(bytes / 1048576)} MB`;
-
-export const formatReleaseDate = (iso: string, locale: "en" | "pt") =>
-  new Intl.DateTimeFormat(
-    locale === "pt" ? "pt-BR" : "en-US",
-    locale === "pt"
-      ? { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" }
-      : { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" },
-  ).format(new Date(`${iso}T00:00:00Z`));

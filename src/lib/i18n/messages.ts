@@ -184,6 +184,7 @@ export type Messages = {
     profile: string;
     projects: string;
     back: string;
+    android: string;
     kinds: { game: string; tool: string; app: string; bot: string };
     leads: {
       limboOS: string;
@@ -492,6 +493,7 @@ const en: Messages = {
       "Dark Room is Prism's in-house studio for games, diegetic systems and experimental software.",
     projects: "Projects",
     back: "Back to Prism",
+    android: "Android APK",
     kinds: { game: "Game", tool: "Tool", app: "App", bot: "Bot" },
     leads: {
       limboOS:
@@ -543,6 +545,7 @@ const en: Messages = {
       "/behind-prism": "Behind Prism · Prism",
       "/contact": "Contact · Prism",
       "/lumen/android": "Lumen for Android · Prism",
+      "/dark-room/limboos/android": "LimboOS for Android · Dark Room",
     },
   },
 };
@@ -821,6 +824,7 @@ const pt: Messages = {
       "Dark Room é o estúdio autoral de jogos, sistemas diegéticos e softwares experimentais da Prism.",
     projects: "Projetos",
     back: "Voltar à Prism",
+    android: "APK para Android",
     kinds: { game: "Jogo", tool: "Ferramenta", app: "App", bot: "Bot" },
     leads: {
       limboOS:
@@ -872,6 +876,7 @@ const pt: Messages = {
       "/behind-prism": "Por trás do Prism · Prism",
       "/contact": "Contato · Prism",
       "/lumen/android": "Lumen para Android · Prism",
+      "/dark-room/limboos/android": "LimboOS para Android · Dark Room",
     },
   },
 };

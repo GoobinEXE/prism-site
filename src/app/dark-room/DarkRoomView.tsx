@@ -1,8 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { ChamberLink } from "@/components/ChamberLink";
 import { DarkRoomLogo } from "@/components/logos/DarkRoomLogo";
 import { ProjectLinks } from "@/components/ProjectLinks";
+import { LIMBOOS_ANDROID_PATH } from "@/lib/limboos";
 import type { ProjectKey } from "@/lib/projects";
 import { useLocale } from "@/components/LocaleProvider";
 
@@ -13,6 +15,7 @@ type Entry = {
   leadKey: "limboOS" | "route1" | "pokewalker" | "videlBot";
   led: string;
   project: ProjectKey;
+  android?: string;
 };
 
 const ENTRIES: Entry[] = [
@@ -23,6 +26,7 @@ const ENTRIES: Entry[] = [
     leadKey: "limboOS",
     led: "led-olive",
     project: "limboOS",
+    android: LIMBOOS_ANDROID_PATH,
   },
   {
     code: "DR-002",
@@ -88,11 +92,17 @@ export function DarkRoomView() {
                   <p className="mt-3 flex-1 text-sm text-(--text-secondary)">
                     {d.leads[entry.leadKey]}
                   </p>
-                  <ProjectLinks
-                    project={entry.project}
-                    variant="dark"
-                    className="mt-6"
-                  />
+                  <div className="mt-6 flex flex-wrap gap-2">
+                    <ProjectLinks project={entry.project} variant="dark" />
+                    {entry.android ? (
+                      <Link
+                        href={entry.android}
+                        className="btn-tactical relative z-1 min-h-10! px-3.5! py-2!"
+                      >
+                        {d.android}
+                      </Link>
+                    ) : null}
+                  </div>
                 </div>
               </article>
             ))}

@@ -3,13 +3,17 @@ import { createReadStream, readFileSync, statSync, writeFileSync, openSync, read
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import { androidFromSdk, readApk, signerCertSha256 } from "./lib/apk.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const LATEST = join(ROOT, "public/lumen/latest.json");
 const RELEASE_REPO = "GoobinEXE/lumen-android";
 
 const usage = `Uso:
-  npm run lumen:release -- <caminho.apk> <versão> <build> [opções]
+  npm run lumen:release -- <caminho.apk> [versão] [build] [opções]
+
+Versão, build, minSdk, tamanho e SHA-256 saem do próprio APK.
+Se informar versão ou build, eles precisam bater com o APK.
 
 Opções:
   --notes-pt "item 1|item 2"     notas em pt-BR, separadas por |
@@ -43,8 +47,8 @@ if (values.help) {
   process.exit(0);
 }
 
-const [apkArg, version, buildArg] = positionals;
-if (!apkArg || !version || !buildArg) fail("faltam argumentos.");
+const [apkArg, versionArg, buildArg] = positionals;
+if (!apkArg) fail("falta o caminho do APK.");
 
 const apkPath = resolve(apkArg);
 let stat;
@@ -61,12 +65,30 @@ readSync(fd, magic, 0, 2, 0);
 closeSync(fd);
 if (magic.toString("latin1") !== "PK") fail("o arquivo não parece um APK (assinatura ZIP ausente).");
 
+let apk;
+try {
+  apk = readApk(apkPath);
+} catch (error) {
+  fail(`não consegui ler o AndroidManifest do APK: ${error.message}`);
+}
+const cert = signerCertSha256(apkPath);
+if (cert.error) {
+  if (!cert.missing && !values["dry-run"]) fail(cert.error);
+  console.warn(`aviso: ${cert.error}`);
+}
+const version = apk.versionName;
+if (!version) fail("o APK não traz versionName literal.");
+if (versionArg && versionArg !== version) fail(`versão informada (${versionArg}) difere da do APK (${version}).`);
+if (buildArg && Number(buildArg) !== apk.versionCode) fail(`build informado (${buildArg}) difere do do APK (${apk.versionCode}).`);
+const minAndroid = apk.minSdk ? androidFromSdk(apk.minSdk) : null;
+
 if (!/^\d+\.\d+\.\d+$/.test(version)) fail(`versão inválida: ${version} (use 1.0.1)`);
 
-const build = Number(buildArg);
+const build = apk.versionCode;
 if (!Number.isInteger(build) || build <= 0) fail(`build inválido: ${buildArg}`);
 
 const current = JSON.parse(readFileSync(LATEST, "utf8"));
+if (apk.package !== current.app) fail(`pacote do APK (${apk.package}) não é ${current.app}.`);
 const published = Boolean(current.sha256) && current.sizeBytes > 0;
 if (published ? build <= current.build : build < current.build) {
   fail(`build ${build} precisa ser maior que o publicado (${current.build}).`);
@@ -104,8 +126,8 @@ const next = {
   version,
   build,
   releasedAt,
-  minAndroid: current.minAndroid,
-  minSdk: current.minSdk,
+  minAndroid: minAndroid ?? current.minAndroid,
+  minSdk: apk.minSdk ?? current.minSdk,
   minSupportedBuild,
   apkUrl: `https://github.com/${RELEASE_REPO}/releases/download/${tag}/${assetName}`,
   sizeBytes: stat.size,
@@ -147,4 +169,4 @@ Rode na ordem (o script não publica nada):
    git add public/lumen/latest.json && git commit -m ${quote(`chore(lumen): android ${version} (${build})`)} && git push
 
 Arquivo: ${basename(apkPath)} → ${assetName}
-SHA-256: ${sha256}`);
+SHA-256: ${sha256}${cert.value ? `\nCertificado (SHA-256): ${cert.value}` : ""}`);

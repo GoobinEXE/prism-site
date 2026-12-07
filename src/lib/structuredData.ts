@@ -85,8 +85,8 @@ export const darkRoomGraph = {
   url: absoluteUrl("/dark-room"),
   itemListElement: [
     app(projects.limboOS.name, leads.limboOS, "GameApplication", {
-      url: "https://terminalhubrpg.web.app",
-      operatingSystem: "Web",
+      url: "https://limboos.web.app",
+      operatingSystem: "Web, Android",
     }),
     app(projects.route1.name, leads.route1, "UtilitiesApplication", {
       operatingSystem: "Windows, macOS, Linux",

@@ -13,16 +13,15 @@ import {
   resolveLocale,
   type Locale,
 } from "@/lib/i18n/locale";
-import { fill, lumenAndroidMessages } from "@/lib/i18n/lumenAndroid";
+import { lumenAndroidMessages } from "@/lib/i18n/lumenAndroid";
 import {
   LUMEN_APP_STORE_URL,
   LUMEN_PRIVACY_URL,
-  formatMegabytes,
-  formatReleaseDate,
   lumenAssets,
   lumenPublished,
   lumenRelease,
 } from "@/lib/lumen";
+import { fill, formatMegabytes, formatReleaseDate } from "@/lib/release";
 import { InstallGuide } from "./InstallGuide";
 import { detectDevice, type Device } from "./device";
 

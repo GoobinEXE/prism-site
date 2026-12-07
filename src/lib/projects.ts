@@ -31,7 +31,7 @@ export const projects = {
   limboOS: {
     name: "LimboOS",
     links: [
-      { label: "Web", href: "https://terminalhubrpg.web.app" },
+      { label: "Web", href: "https://limboos.web.app" },
       github("LimboOS"),
     ],
   },
