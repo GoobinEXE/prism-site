@@ -493,7 +493,7 @@ const en: Messages = {
       "Dark Room is Prism's in-house studio for games, diegetic systems and experimental software.",
     projects: "Projects",
     back: "Back to Prism",
-    android: "Android APK",
+    android: "Download LimboOS",
     kinds: { game: "Game", tool: "Tool", app: "App", bot: "Bot" },
     leads: {
       limboOS:
@@ -824,7 +824,7 @@ const pt: Messages = {
       "Dark Room é o estúdio autoral de jogos, sistemas diegéticos e softwares experimentais da Prism.",
     projects: "Projetos",
     back: "Voltar à Prism",
-    android: "APK para Android",
+    android: "Baixar LimboOS",
     kinds: { game: "Jogo", tool: "Ferramenta", app: "App", bot: "Bot" },
     leads: {
       limboOS:

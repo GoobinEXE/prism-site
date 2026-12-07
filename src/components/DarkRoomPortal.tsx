@@ -1,9 +1,11 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
+import Link from "next/link";
 import { DarkRoomLogo } from "@/components/logos/DarkRoomLogo";
 import { ChamberLink } from "@/components/ChamberLink";
 import { ProjectLinks } from "@/components/ProjectLinks";
+import { LIMBOOS_PATH } from "@/lib/limboos";
 import { ScrollTrigger, gsap } from "@/lib/motion";
 import { basePath } from "@/lib/site";
 import { useLocale } from "@/components/LocaleProvider";
@@ -16,13 +18,21 @@ import {
   paintDoor,
 } from "@/lib/darkRoomDoor";
 
-const LAB = [
+const LAB: {
+  code: string;
+  title: string;
+  leadKey: "limboOS" | "route1" | "pokewalker" | "videlBot";
+  led: string;
+  projects: readonly ("limboOS" | "route1" | "pokewalker" | "videlBot")[];
+  download?: string;
+}[] = [
   {
     code: "DR-001",
     title: "LimboOS",
     leadKey: "limboOS",
     led: "led-olive",
     projects: ["limboOS"],
+    download: LIMBOOS_PATH,
   },
   {
     code: "DR-002",
@@ -45,7 +55,7 @@ const LAB = [
     led: "led-olive",
     projects: ["videlBot"],
   },
-] as const;
+];
 
 const SCROLL_VIEWPORTS = { desktop: 1.8, compact: 1.6 } as const;
 
@@ -308,7 +318,15 @@ export function DarkRoomPortal() {
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-(--text-muted)">
                   {t.portal.leads[item.leadKey]}
                 </p>
-                <div className="mt-5 flex flex-wrap gap-2">
+                <div className="mt-5 flex flex-wrap items-center gap-2">
+                  {item.download ? (
+                    <Link
+                      href={item.download}
+                      className="btn btn-primary min-h-10! px-3.5! py-2! text-sm!"
+                    >
+                      {t.darkRoom.android}
+                    </Link>
+                  ) : null}
                   {item.projects.map((key) => (
                     <ProjectLinks
                       key={key}
