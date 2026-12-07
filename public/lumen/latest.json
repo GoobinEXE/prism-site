@@ -1,26 +1,30 @@
 {
   "schema": 1,
   "app": "dev.prism.lumen",
-  "version": "1.0.2",
-  "build": 21,
-  "releasedAt": "2026-12-06",
+  "version": "1.1.0",
+  "build": 22,
+  "releasedAt": "2026-12-07",
   "minAndroid": "8.0",
   "minSdk": 26,
   "minSupportedBuild": 20,
-  "apkUrl": "https://github.com/GoobinEXE/lumen-android/releases/download/v1.0.2/lumen-1.0.2-21.apk",
-  "sizeBytes": 72652622,
-  "sha256": "3a6229b199f699c0978daa5822744500caf2e144c52d40a3443a2bc1b1b94423",
+  "apkUrl": "https://github.com/GoobinEXE/lumen-android/releases/download/v1.1.0/lumen-1.1.0-22.apk",
+  "sizeBytes": 72947530,
+  "sha256": "ff1d957aaa3e37abd8e345af133a933b8036dcfd29fd6feb1af5597374ce6e7d",
   "pageUrl": "https://goobinexe.github.io/prism-site/lumen/android",
   "notes": {
     "pt": [
-      "Primeira versão do Lumen para Android distribuída pelo site.",
-      "A ficha pessoal passa a incluir uma pergunta opcional sobre neurodivergência, com diversas opções de resposta.",
-      "O aplicativo notifica a disponibilidade de novas versões e direciona para esta página. O aviso pode ser desativado em Ajustes."
+      "Consultas: escolha se a consulta repete (todo dia, toda semana, a cada 2 semanas ou todo mês) e receba aviso na véspera e antes do horário.",
+      "Lembretes de check-in em Ajustes › Lembretes, em horários fixos ou sorteados dentro do seu dia. O toque abre o Dia.",
+      "No Dia, a água e a atenção plena que outros apps gravaram hoje aparecem abaixo do contador.",
+      "Ciclo no Dia: dia e fase de hoje, com Começou hoje.",
+      "Textos de avisos e notificações revistos para ficarem mais claros."
     ],
     "en": [
-      "First Lumen release for Android distributed through the website.",
-      "The personal profile now includes an optional question about neurodivergence, with several answer options.",
-      "The app notifies you when a new version is available and directs you to this page. The notice can be disabled in Settings."
+      "Appointments: choose whether an appointment repeats (daily, weekly, every 2 weeks, or monthly) and receive reminders the day before and ahead of time.",
+      "Check-in reminders in Settings › Reminders, at fixed times or randomized within your day. Tapping opens Day.",
+      "In Day, water and mindfulness logged today by other apps appear below the counter.",
+      "Cycle in Day: today's cycle day and phase, with Started today.",
+      "Alert and notification texts revised for clarity."
     ]
   }
 }
