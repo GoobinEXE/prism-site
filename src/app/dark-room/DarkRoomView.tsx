@@ -92,16 +92,16 @@ export function DarkRoomView() {
                   <p className="mt-3 flex-1 text-sm text-(--text-secondary)">
                     {d.leads[entry.leadKey]}
                   </p>
-                  <div className="mt-6 flex flex-wrap gap-2">
-                    <ProjectLinks project={entry.project} variant="dark" />
+                  <div className="mt-6 flex flex-wrap items-center gap-2">
                     {entry.android ? (
                       <Link
                         href={entry.android}
-                        className="btn-tactical relative z-1 min-h-10! px-3.5! py-2!"
+                        className="btn btn-primary relative z-1 min-h-10! px-3.5! py-2! text-sm!"
                       >
                         {d.android}
                       </Link>
                     ) : null}
+                    <ProjectLinks project={entry.project} variant="dark" />
                   </div>
                 </div>
               </article>
