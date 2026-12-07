@@ -23,7 +23,7 @@ const robotoMono = Roboto_Mono({
 export const metadata: Metadata = {
   title: "Lumen para Android",
   description:
-    "Baixe o Lumen para Android: rotina, humor, foco, remédios e sono, com um resumo para a consulta. Tudo fica no celular.",
+    "Baixe o Lumen para Android. Rotina, humor, foco, medicação e sono em um único aplicativo, com resumo para consultas e dados armazenados no próprio aparelho.",
   robots: {
     index: false,
     follow: false,

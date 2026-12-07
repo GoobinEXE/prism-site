@@ -13,14 +13,14 @@
   "pageUrl": "https://goobinexe.github.io/prism-site/lumen/android",
   "notes": {
     "pt": [
-      "Primeira versão do Lumen para Android baixada pelo site.",
-      "Sua ficha ganhou uma pergunta opcional sobre neurodivergência, com várias opções.",
-      "O app avisa quando sair versão nova e abre esta página. Dá para desligar em Ajustes."
+      "Primeira versão do Lumen para Android distribuída pelo site.",
+      "A ficha pessoal passa a incluir uma pergunta opcional sobre neurodivergência, com diversas opções de resposta.",
+      "O aplicativo notifica a disponibilidade de novas versões e direciona para esta página. O aviso pode ser desativado em Ajustes."
     ],
     "en": [
-      "First Lumen release for Android from the website.",
-      "Your profile has an optional neurodivergence question, with several options.",
-      "The app tells you when a new version is out and opens this page. You can turn it off in Settings."
+      "First Lumen release for Android distributed through the website.",
+      "The personal profile now includes an optional question about neurodivergence, with several answer options.",
+      "The app notifies you when a new version is available and directs you to this page. The notice can be disabled in Settings."
     ]
   }
 }
