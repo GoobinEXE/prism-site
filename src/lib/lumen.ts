@@ -8,7 +8,7 @@ export const lumenRelease: LumenRelease = latest;
 
 export const lumenPublished = isReleasePublished(lumenRelease);
 
-export const LUMEN_ANDROID_PATH = "/lumen/android";
+export const LUMEN_PATH = "/lumen";
 
 export const LUMEN_APP_STORE_URL = "https://apps.apple.com/br/app/lumen-rotina-e-foco/id6818320308";
 

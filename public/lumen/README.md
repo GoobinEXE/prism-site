@@ -1,6 +1,6 @@
 # public/lumen
 
-Arquivos da página escondida `/lumen/android` (download do Lumen para Android).
+Arquivos da página escondida `/lumen` (download do Lumen para celular).
 
 ## `latest.json` (contrato com o app)
 

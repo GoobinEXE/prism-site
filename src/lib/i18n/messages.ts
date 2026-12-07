@@ -544,8 +544,8 @@ const en: Messages = {
       "/brand-manual": "Brand Manual · Prism",
       "/behind-prism": "Behind Prism · Prism",
       "/contact": "Contact · Prism",
-      "/lumen/android": "Lumen for Android · Prism",
-      "/dark-room/limboos/android": "LimboOS for Android · Dark Room",
+      "/lumen": "Lumen · Prism",
+      "/dark-room/limboos": "LimboOS · Dark Room",
     },
   },
 };
@@ -875,8 +875,8 @@ const pt: Messages = {
       "/brand-manual": "Manual da Marca · Prism",
       "/behind-prism": "Por trás do Prism · Prism",
       "/contact": "Contato · Prism",
-      "/lumen/android": "Lumen para Android · Prism",
-      "/dark-room/limboos/android": "LimboOS para Android · Dark Room",
+      "/lumen": "Lumen · Prism",
+      "/dark-room/limboos": "LimboOS · Dark Room",
     },
   },
 };

@@ -1,6 +1,6 @@
 # public/limboos
 
-Arquivos da página escondida `/dark-room/limboos/android` (download do LimboOS para Android, DR-001).
+Arquivos da página escondida `/dark-room/limboos` (download do LimboOS para celular, DR-001).
 
 ## `latest.json` (contrato com o app)
 

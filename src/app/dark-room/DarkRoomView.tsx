@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ChamberLink } from "@/components/ChamberLink";
 import { DarkRoomLogo } from "@/components/logos/DarkRoomLogo";
 import { ProjectLinks } from "@/components/ProjectLinks";
-import { LIMBOOS_ANDROID_PATH } from "@/lib/limboos";
+import { LIMBOOS_PATH } from "@/lib/limboos";
 import type { ProjectKey } from "@/lib/projects";
 import { useLocale } from "@/components/LocaleProvider";
 
@@ -26,7 +26,7 @@ const ENTRIES: Entry[] = [
     leadKey: "limboOS",
     led: "led-olive",
     project: "limboOS",
-    android: LIMBOOS_ANDROID_PATH,
+    android: LIMBOOS_PATH,
   },
   {
     code: "DR-002",

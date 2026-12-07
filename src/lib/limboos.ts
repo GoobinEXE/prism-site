@@ -8,7 +8,7 @@ export const limboosRelease: LimboosRelease = latest;
 
 export const limboosPublished = isReleasePublished(limboosRelease);
 
-export const LIMBOOS_ANDROID_PATH = "/dark-room/limboos/android";
+export const LIMBOOS_PATH = "/dark-room/limboos";
 
 export const LIMBOOS_APP_STORE_ENABLED = false;
 

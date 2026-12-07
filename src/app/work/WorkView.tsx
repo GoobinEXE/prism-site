@@ -5,7 +5,7 @@ import { CopyTerminal } from "@/components/CopyTerminal";
 import { ChamberLink } from "@/components/ChamberLink";
 import { ProjectLinks } from "@/components/ProjectLinks";
 import { useLocale } from "@/components/LocaleProvider";
-import { LUMEN_ANDROID_PATH } from "@/lib/lumen";
+import { LUMEN_PATH } from "@/lib/lumen";
 
 export function WorkView() {
   const { t } = useLocale();
@@ -52,7 +52,7 @@ export function WorkView() {
               </ul>
               <div className="mt-6 flex flex-wrap items-center gap-2">
                 <Link
-                  href={LUMEN_ANDROID_PATH}
+                  href={LUMEN_PATH}
                   className="btn btn-primary min-h-10! px-3.5! py-2! text-sm!"
                 >
                   {w.lumenCta}
