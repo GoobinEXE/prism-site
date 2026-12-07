@@ -14,7 +14,7 @@ export const LIMBOOS_APP_STORE_ENABLED = true;
 
 export const LIMBOOS_APP_STORE_URL = "https://apps.apple.com/br/app/limboos/id6843018762";
 
-export const LIMBOOS_SIGNING_CERT_SHA256 = "";
+export const LIMBOOS_SIGNING_CERT_SHA256 = "13:42:4E:1F:4B:B2:B0:40:BD:87:93:82:57:09:0B:00:9A:21:DB:8E:CF:38:D1:92:DA:BB:02:4B:57:47:35:2C";
 
 export const LIMBOOS_WEB_URL = "https://limboos.web.app";
 

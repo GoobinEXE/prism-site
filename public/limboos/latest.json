@@ -3,13 +3,20 @@
   "app": "com.darkroom.limboos",
   "version": "1.1.0",
   "build": 2,
-  "releasedAt": "",
+  "releasedAt": "2026-12-07",
   "minAndroid": "7.0",
   "minSdk": 24,
   "minSupportedBuild": 1,
-  "apkUrl": "",
-  "sizeBytes": 0,
-  "sha256": "",
+  "apkUrl": "https://github.com/GoobinEXE/limboos-android/releases/download/v1.1.0/limboos-1.1.0-2.apk",
+  "sizeBytes": 10809745,
+  "sha256": "e6aeeef8b75493d4ced1a4c8cf727fe188432a57e75294721a16e64c2e3d4d6c",
   "pageUrl": "https://goobinexe.github.io/prism-site/dark-room/limboos",
-  "notes": { "pt": [], "en": [] }
+  "notes": {
+    "pt": [
+      "Melhorias e correções"
+    ],
+    "en": [
+      "Improvements and fixes"
+    ]
+  }
 }
