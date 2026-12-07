@@ -17,11 +17,12 @@
 
 /* ─── Hero ─── */
 .limbo-hero {
-  padding-top: clamp(2.5rem, 6vw, 4rem);
+  padding-top: clamp(1.5rem, 4vw, 2.5rem);
 }
 
 .limbo-studio {
   display: inline-flex;
+  margin-top: clamp(1.75rem, 4vw, 2.5rem);
 }
 
 .limbo-studio.clear-dark-room {
@@ -107,7 +108,7 @@
 }
 
 .limbo-banner {
-  margin: clamp(2.5rem, 6vw, 4rem) 0 0;
+  margin: 0;
   background: #141820;
   box-shadow: var(--hard-shadow);
 }
@@ -118,6 +119,12 @@
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
+}
+
+@media (min-width: 640px) {
+  .limbo-banner img {
+    max-height: min(52svh, 28rem);
+  }
 }
 
 /* ─── Bloco de versão (etiqueta de terminal) ─── */

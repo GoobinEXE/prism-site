@@ -105,7 +105,7 @@ const pt: LimboosAndroidMessages = {
   hero: {
     bannerAlt:
       "LimboOS aberto em um smartphone: uma fita cassete no topo da tela e uma conversa em terminal verde logo abaixo, sobre faixas laranja",
-    kind: "Jogo · Android",
+    kind: "Jogo · Mobile",
     lead: "Companheiro para sessões de RPG de mesa e ARG construído como um sistema operacional antigo. Navegue pelas pastas, consulte os arquivos da campanha e jogue diretamente na interface.",
     download: "Baixar o LimboOS para Android",
     soon: "Em breve",
@@ -275,7 +275,7 @@ const en: LimboosAndroidMessages = {
   hero: {
     bannerAlt:
       "LimboOS open on a smartphone: a cassette tape at the top of the screen and a green terminal conversation below it, over orange stripes",
-    kind: "Game · Android",
+    kind: "Game · Mobile",
     lead: "A companion for tabletop RPG and ARG sessions built as a vintage operating system. Browse folders, inspect campaign files and play directly inside the interface.",
     download: "Download LimboOS for Android",
     soon: "Coming soon",

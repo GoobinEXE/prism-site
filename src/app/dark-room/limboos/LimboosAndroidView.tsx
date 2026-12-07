@@ -113,6 +113,20 @@ export function LimboosAndroidView({ qr }: LimboosAndroidViewProps) {
     <div className="limbo" lang={localeHtmlLang[locale]}>
       <section className="limbo-hero" aria-labelledby="limbo-title">
         <div className="limbo-wrap">
+          <figure className="limbo-banner">
+            <picture>
+              <source media="(min-width: 900px)" srcSet={limboosAssets.banner} />
+              <img
+                src={limboosAssets.bannerSmall}
+                alt={t.hero.bannerAlt}
+                width={2400}
+                height={1350}
+                fetchPriority="high"
+                decoding="async"
+              />
+            </picture>
+          </figure>
+
           <ChamberLink href="/dark-room" className="limbo-studio clear-dark-room" aria-label={t.studio}>
             <DarkRoomLogo />
           </ChamberLink>
@@ -214,19 +228,6 @@ export function LimboosAndroidView({ qr }: LimboosAndroidViewProps) {
               )}
             </div>
           </div>
-
-          <figure className="limbo-banner">
-            <picture>
-              <source media="(min-width: 900px)" srcSet={limboosAssets.banner} />
-              <img
-                src={limboosAssets.bannerSmall}
-                alt={t.hero.bannerAlt}
-                width={2400}
-                height={1350}
-                decoding="async"
-              />
-            </picture>
-          </figure>
         </div>
       </section>
 
