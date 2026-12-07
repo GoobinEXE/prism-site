@@ -132,7 +132,7 @@ const pt: LimboosAndroidMessages = {
   },
   ios: {
     title: "LimboOS para iPhone",
-    body: "A versão para iPhone ainda não está disponível na App Store. No iPhone, acesse o LimboOS pelo navegador usando a mesma conta.",
+    body: "No iPhone, o LimboOS está disponível na App Store, onde a instalação e as atualizações são feitas automaticamente.",
     cta: "Baixar na App Store",
     web: "Abrir no navegador",
     androidAnyway: "Ver instruções de instalação no Android",
@@ -224,7 +224,7 @@ const pt: LimboosAndroidMessages = {
       },
       {
         q: "O LimboOS está disponível para iPhone?",
-        a: "Ainda não há versão na App Store. No iPhone, o LimboOS pode ser utilizado pelo navegador em limboos.web.app, com a mesma conta.",
+        a: "Sim. No iPhone, o LimboOS é distribuído oficialmente pela App Store, onde a instalação e as atualizações ocorrem de forma automática. Também é possível utilizá-lo pelo navegador em limboos.web.app, com a mesma conta.",
       },
       {
         q: "Quais versões do Android são compatíveis com o LimboOS?",
@@ -302,7 +302,7 @@ const en: LimboosAndroidMessages = {
   },
   ios: {
     title: "LimboOS for iPhone",
-    body: "The iPhone version is not yet available on the App Store. On iPhone, access LimboOS in your browser using the same account.",
+    body: "On iPhone, LimboOS is available on the App Store, where installation and updates are handled automatically.",
     cta: "Download on the App Store",
     web: "Open in browser",
     androidAnyway: "View Android installation instructions",
@@ -394,7 +394,7 @@ const en: LimboosAndroidMessages = {
       },
       {
         q: "Is LimboOS available for iPhone?",
-        a: "An App Store version is not yet available. On iPhone, you can use LimboOS in your browser at limboos.web.app with the same account.",
+        a: "Yes. On iPhone, LimboOS is distributed officially through the App Store, where installation and updates are handled automatically. You can also use it in your browser at limboos.web.app with the same account.",
       },
       {
         q: "Which Android versions are supported by LimboOS?",

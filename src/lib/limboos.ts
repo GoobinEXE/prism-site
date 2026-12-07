@@ -10,9 +10,9 @@ export const limboosPublished = isReleasePublished(limboosRelease);
 
 export const LIMBOOS_PATH = "/dark-room/limboos";
 
-export const LIMBOOS_APP_STORE_ENABLED = false;
+export const LIMBOOS_APP_STORE_ENABLED = true;
 
-export const LIMBOOS_APP_STORE_URL = "";
+export const LIMBOOS_APP_STORE_URL = "https://apps.apple.com/br/app/limboos/id6843018762";
 
 export const LIMBOOS_SIGNING_CERT_SHA256 = "";
 
