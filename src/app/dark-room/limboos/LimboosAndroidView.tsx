@@ -153,21 +153,21 @@ export function LimboosAndroidView({ qr }: LimboosAndroidViewProps) {
   return (
     <div className="limbo" lang={localeHtmlLang[locale]}>
       <section className="limbo-hero" aria-labelledby="limbo-title">
-        <div className="limbo-wrap">
-          <figure className="limbo-banner">
-            <picture>
-              <source media="(min-width: 900px)" srcSet={limboosAssets.banner} />
-              <img
-                src={limboosAssets.bannerSmall}
-                alt={t.hero.bannerAlt}
-                width={2400}
-                height={1350}
-                fetchPriority="high"
-                decoding="async"
-              />
-            </picture>
-          </figure>
+        <figure className="limbo-banner">
+          <picture>
+            <source media="(min-width: 900px)" srcSet={limboosAssets.banner} />
+            <img
+              src={limboosAssets.bannerSmall}
+              alt={t.hero.bannerAlt}
+              width={2400}
+              height={1350}
+              fetchPriority="high"
+              decoding="async"
+            />
+          </picture>
+        </figure>
 
+        <div className="limbo-wrap">
           <div className="limbo-masthead">
             <ChamberLink href="/dark-room" className="limbo-studio clear-dark-room" aria-label={t.studio}>
               <DarkRoomLogo />
@@ -306,13 +306,15 @@ export function LimboosAndroidView({ qr }: LimboosAndroidViewProps) {
       </section>
 
       <section id="atualizar" className="limbo-section" aria-labelledby="limbo-update">
-        <div className="limbo-wrap">
-          <h2 id="limbo-update" className="section-title dr-rule">
-            {t.update.title}
-          </h2>
-          <div className="limbo-card mt-8">
-            <p className="limbo-lead max-w-[62ch]">{t.update.lead}</p>
-            <ol className="limbo-steps mt-6">
+        <div className="limbo-wrap limbo-split">
+          <div className="limbo-split__head">
+            <h2 id="limbo-update" className="section-title dr-rule">
+              {t.update.title}
+            </h2>
+            <p className="limbo-lead mt-5">{t.update.lead}</p>
+          </div>
+          <div className="limbo-card">
+            <ol className="limbo-steps">
               {t.update.steps.map((step, i) => (
                 <li key={step} className="limbo-step">
                   <span className="limbo-step__num" aria-hidden="true">
@@ -344,7 +346,7 @@ export function LimboosAndroidView({ qr }: LimboosAndroidViewProps) {
           <h2 id="limbo-problems" className="section-title dr-rule">
             {t.problems.title}
           </h2>
-          <div className="mt-8 space-y-2.5">
+          <div className="limbo-faq-grid mt-8">
             {t.problems.items.map((item) => (
               <details key={item.q} className="limbo-faq">
                 <summary>{item.q}</summary>
@@ -356,21 +358,23 @@ export function LimboosAndroidView({ qr }: LimboosAndroidViewProps) {
       </section>
 
       <section id="verificar" className="limbo-section" aria-labelledby="limbo-verify">
-        <div className="limbo-wrap">
-          <h2 id="limbo-verify" className="section-title dr-rule">
-            {t.verify.title}
-          </h2>
-          <div className="limbo-card mt-8">
-            <p className="limbo-body max-w-[62ch]">{t.verify.lead}</p>
+        <div className="limbo-wrap limbo-split">
+          <div className="limbo-split__head">
+            <h2 id="limbo-verify" className="section-title dr-rule">
+              {t.verify.title}
+            </h2>
+            <p className="limbo-body mt-5">{t.verify.lead}</p>
+          </div>
+          <div className="limbo-card">
             {published ? (
               <>
-                <p className="label-caps limbo-muted mt-6">{fill(t.verify.hashLabel, vars)}</p>
+                <p className="label-caps limbo-muted">{fill(t.verify.hashLabel, vars)}</p>
                 <div className="limbo-terminal mt-2">
                   <CopyTerminal command={release.sha256} />
                 </div>
               </>
             ) : (
-              <p className="limbo-body limbo-muted mt-6">{t.verify.pending}</p>
+              <p className="limbo-body limbo-muted">{t.verify.pending}</p>
             )}
             {LIMBOOS_SIGNING_CERT_SHA256 ? (
               <>
@@ -380,7 +384,7 @@ export function LimboosAndroidView({ qr }: LimboosAndroidViewProps) {
                 </div>
               </>
             ) : null}
-            <p className="limbo-body mt-7 max-w-[62ch]">{t.verify.commandLead}</p>
+            <p className="limbo-body mt-6 max-w-[62ch]">{t.verify.commandLead}</p>
             <div className="limbo-cmd-grid mt-4">
               <div className="min-w-0">
                 <p className="label-caps limbo-muted">{t.verify.linux}</p>
@@ -401,11 +405,13 @@ export function LimboosAndroidView({ qr }: LimboosAndroidViewProps) {
 
       {hasNotes ? (
         <section id="novidades" className="limbo-section" aria-labelledby="limbo-notes">
-          <div className="limbo-wrap">
-            <h2 id="limbo-notes" className="section-title dr-rule">
-              {fill(t.notes.title, vars)}
-            </h2>
-            <ul className="limbo-card mt-8 space-y-3">
+          <div className="limbo-wrap limbo-split">
+            <div className="limbo-split__head">
+              <h2 id="limbo-notes" className="section-title dr-rule">
+                {fill(t.notes.title, vars)}
+              </h2>
+            </div>
+            <ul className="limbo-card space-y-3">
               {release.notes[locale].map((note) => (
                 <li key={note} className="limbo-body flex gap-3 max-w-[65ch]">
                   <span className="limbo-dot" aria-hidden="true" />
@@ -428,7 +434,7 @@ export function LimboosAndroidView({ qr }: LimboosAndroidViewProps) {
               />
               <p className="limbo-body font-semibold text-(--text-primary)">{t.footer.madeBy}</p>
             </div>
-            <nav aria-label={t.footer.linksLabel} className="mt-5">
+            <nav aria-label={t.footer.linksLabel} className="limbo-foot__nav">
               <ul className="flex flex-wrap gap-2">
                 {[
                   { href: limboosLinks.web, label: t.footer.web },

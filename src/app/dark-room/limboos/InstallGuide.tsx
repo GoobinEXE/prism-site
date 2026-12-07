@@ -125,7 +125,7 @@ export function InstallGuide({ t, locale, interactive, detected }: InstallGuideP
   };
 
   return (
-    <div>
+    <div className="limbo-guide">
       <div role="tablist" aria-label={t.tabsLabel} className="limbo-tabs">
         {LIMBOOS_BRANDS.map((brand) => {
           const active = brand === selected;
@@ -156,19 +156,21 @@ export function InstallGuide({ t, locale, interactive, detected }: InstallGuideP
           );
         })}
       </div>
-      {LIMBOOS_BRANDS.map((brand) => (
-        <div
-          key={brand}
-          role="tabpanel"
-          id={`${baseId}-${brand}-panel`}
-          aria-labelledby={`${baseId}-${brand}-tab`}
-          hidden={brand !== selected}
-          tabIndex={0}
-          className="limbo-card mt-4"
-        >
-          {brand === selected ? <BrandPanel t={t} brand={brand} locale={locale} /> : null}
-        </div>
-      ))}
+      <div className="limbo-guide__panels">
+        {LIMBOOS_BRANDS.map((brand) => (
+          <div
+            key={brand}
+            role="tabpanel"
+            id={`${baseId}-${brand}-panel`}
+            aria-labelledby={`${baseId}-${brand}-tab`}
+            hidden={brand !== selected}
+            tabIndex={0}
+            className="limbo-card"
+          >
+            {brand === selected ? <BrandPanel t={t} brand={brand} locale={locale} /> : null}
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
