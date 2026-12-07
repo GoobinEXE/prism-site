@@ -30,7 +30,7 @@ function AppStoreBadge({ alt, locale }: { alt: string; locale: Locale }) {
   return (
     <a href={LIMBOOS_APP_STORE_URL} className="limbo-store__badge" rel="noopener">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={limboosAssets.appStoreBadge[locale]} alt={alt} width={144} height={48} />
+      <img src={limboosAssets.appStoreBadge[locale]} alt={alt} width={156} height={52} />
     </a>
   );
 }
@@ -65,12 +65,31 @@ function ApkBadge({ top, label, published }: { top: string; label: string; publi
   );
 }
 
+function ExternalArrow() {
+  return (
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="square"
+      strokeLinejoin="miter"
+      aria-hidden="true"
+    >
+      <path d="M7 17 17 7" />
+      <path d="M8 7h9v9" />
+    </svg>
+  );
+}
+
 export function LimboosAndroidView({ qr }: LimboosAndroidViewProps) {
   const { locale } = useLocale();
   const interactive = useSyncExternalStore(
     subscribeNothing,
     () => true,
-    () => false
+    () => false,
   );
   const [device, setDevice] = useState<Device | null>(null);
 
@@ -92,6 +111,8 @@ export function LimboosAndroidView({ qr }: LimboosAndroidViewProps) {
   }, []);
 
   const kind = device?.kind ?? null;
+  const hasNotes = release.notes[locale].length > 0;
+  const appStoreFirst = limboosAppStoreLive && !published && kind !== "android";
 
   const apkLabel = published
     ? `${t.hero.download} (${sizeLabel})`
@@ -108,6 +129,26 @@ export function LimboosAndroidView({ qr }: LimboosAndroidViewProps) {
     { key: "size", label: t.spec.size, value: sizeLabel || t.spec.waiting },
     { key: "android", label: t.spec.android, value: `${release.minAndroid}+` },
   ];
+
+  const sections = [
+    { href: "#instalar", label: t.install.title },
+    { href: "#atualizar", label: t.update.title },
+    { href: "#problemas", label: t.problems.title },
+    { href: "#verificar", label: t.verify.title },
+    ...(hasNotes ? [{ href: "#novidades", label: t.nav.notes }] : []),
+  ];
+
+  const apkBadge = (
+    <ApkBadge
+      top={published ? t.hero.apkTop : t.hero.apkTopSoon}
+      label={apkLabel}
+      published={published}
+    />
+  );
+
+  const appStoreBadge = limboosAppStoreLive ? (
+    <AppStoreBadge alt={t.ios.cta} locale={locale} />
+  ) : null;
 
   return (
     <div className="limbo" lang={localeHtmlLang[locale]}>
@@ -127,19 +168,24 @@ export function LimboosAndroidView({ qr }: LimboosAndroidViewProps) {
             </picture>
           </figure>
 
-          <ChamberLink href="/dark-room" className="limbo-studio clear-dark-room" aria-label={t.studio}>
-            <DarkRoomLogo />
-          </ChamberLink>
+          <div className="limbo-masthead">
+            <ChamberLink href="/dark-room" className="limbo-studio clear-dark-room" aria-label={t.studio}>
+              <DarkRoomLogo />
+            </ChamberLink>
+            <div className="limbo-tape">
+              <span>DR-001</span>
+              <span className="flex items-center gap-2">
+                {t.hero.kind}
+                <span
+                  className={`led ${published || limboosAppStoreLive ? "led-olive" : "led-yellow"}`}
+                  aria-hidden="true"
+                />
+              </span>
+            </div>
+          </div>
 
-          <div className="limbo-hero__grid">
+          <div className={`limbo-hero__grid ${kind === "android" ? "limbo-hero__grid--single" : ""}`}>
             <div className="min-w-0">
-              <div className="limbo-tape">
-                <span>DR-001</span>
-                <span className="flex items-center gap-2">
-                  {t.hero.kind}
-                  <span className={`led ${published ? "led-olive" : "led-yellow"}`} aria-hidden="true" />
-                </span>
-              </div>
               <div className="limbo-hero__name">
                 <span
                   className="limbo-icon"
@@ -150,41 +196,17 @@ export function LimboosAndroidView({ qr }: LimboosAndroidViewProps) {
                   LimboOS
                 </h1>
               </div>
-              <p className="limbo-lead mt-5 max-w-[42ch]">{t.hero.lead}</p>
+              <p className="limbo-lead mt-5 max-w-[50ch]">{t.hero.lead}</p>
 
-              <div className="limbo-term mt-8">
-                <div className="limbo-term__head">
-                  <span>{t.spec.title}</span>
-                  <span className="flex items-center gap-2">
-                    <span className={`led ${published ? "led-olive" : "led-yellow"}`} aria-hidden="true" />
-                    {published ? t.hero.published : t.hero.pending}
-                  </span>
-                </div>
-                <dl className="limbo-term__rows">
-                  {spec.map((row) => (
-                    <div key={row.key}>
-                      <dt>{row.label}</dt>
-                      <dd className={row.version ? "limbo-term__version" : undefined}>
-                        {row.value}
-                        {row.key === "android" ? (
-                          <span className="limbo-term__cursor" aria-hidden="true" />
-                        ) : null}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            </div>
-
-            <div className="limbo-hero__side">
               {kind === "ios" ? (
-                <div className="limbo-card">
+                <div className="limbo-card mt-7 max-w-[34rem]">
                   <p className="limbo-h3">{t.ios.title}</p>
-                  <p className="limbo-body mt-2">{t.ios.body}</p>
+                  <p className="limbo-body mt-2 max-w-[48ch]">{t.ios.body}</p>
                   <div className="mt-5 flex flex-wrap items-center gap-3">
-                    {limboosAppStoreLive ? <AppStoreBadge alt={t.ios.cta} locale={locale} /> : null}
+                    {appStoreBadge}
                     <a href={limboosLinks.web} className="btn-tactical" rel="noopener">
                       {t.ios.web}
+                      <ExternalArrow />
                     </a>
                   </div>
                   <a href="#instalar" className="limbo-link mt-3 inline-flex">
@@ -192,42 +214,77 @@ export function LimboosAndroidView({ qr }: LimboosAndroidViewProps) {
                   </a>
                 </div>
               ) : (
-                <div className="limbo-hero__actions">
-                  <div>
-                    <div className="limbo-badges">
-                      <ApkBadge
-                        top={published ? t.hero.apkTop : t.hero.apkTopSoon}
-                        label={apkLabel}
-                        published={published}
-                      />
-                      {limboosAppStoreLive ? <AppStoreBadge alt={t.ios.cta} locale={locale} /> : null}
-                    </div>
-                    <p id="limbo-soon" className="limbo-body limbo-muted mt-4 max-w-[44ch]">
-                      {published ? `${sizeLabel} · ${requirement}` : `${t.hero.soonNote} ${requirement}`}
-                    </p>
+                <div className="mt-7">
+                  <div className="limbo-badges">
+                    {appStoreFirst ? (
+                      <>
+                        {appStoreBadge}
+                        {apkBadge}
+                      </>
+                    ) : (
+                      <>
+                        {apkBadge}
+                        {appStoreBadge}
+                      </>
+                    )}
                   </div>
-                  {kind !== "android" ? (
-                    <div className="limbo-qr">
-                      <svg
-                        viewBox={`0 0 ${qr.size} ${qr.size}`}
-                        className="limbo-qr__code"
-                        role="img"
-                        aria-label={t.desktop.qrAlt}
-                        shapeRendering="crispEdges"
-                      >
-                        <rect width={qr.size} height={qr.size} className="limbo-qr__bg" />
-                        <path d={qr.d} className="limbo-qr__fg" />
-                      </svg>
-                      <div className="min-w-0">
-                        <p className="limbo-h3">{t.desktop.title}</p>
-                        <p className="limbo-body mt-1 max-w-[26ch]">{t.desktop.body}</p>
-                      </div>
-                    </div>
-                  ) : null}
+                  <p id="limbo-soon" className="limbo-body limbo-muted mt-4 max-w-[48ch]">
+                    {published ? `${sizeLabel} · ${requirement}` : `${t.hero.soonNote} ${requirement}`}
+                  </p>
                 </div>
               )}
             </div>
+
+            {kind !== "android" && kind !== "ios" ? (
+              <aside className="limbo-qr" aria-label={t.desktop.title}>
+                <svg
+                  viewBox={`0 0 ${qr.size} ${qr.size}`}
+                  className="limbo-qr__code"
+                  role="img"
+                  aria-label={t.desktop.qrAlt}
+                  shapeRendering="crispEdges"
+                >
+                  <rect width={qr.size} height={qr.size} className="limbo-qr__bg" />
+                  <path d={qr.d} className="limbo-qr__fg" />
+                </svg>
+                <div className="min-w-0">
+                  <p className="limbo-h3">{t.desktop.title}</p>
+                  <p className="limbo-body mt-1.5 max-w-[26ch]">{t.desktop.body}</p>
+                </div>
+              </aside>
+            ) : null}
           </div>
+
+          <div className="limbo-spec">
+            <div className="limbo-spec__head">
+              <span>{t.spec.title}</span>
+              <span className="flex items-center gap-2">
+                <span className={`led ${published ? "led-olive" : "led-yellow"}`} aria-hidden="true" />
+                {published ? t.hero.published : t.hero.pending}
+              </span>
+            </div>
+            <dl className="limbo-spec__grid">
+              {spec.map((row) => (
+                <div key={row.key} className="limbo-spec__cell">
+                  <dt>{row.label}</dt>
+                  <dd className={row.version ? "limbo-spec__version" : undefined}>
+                    {row.value}
+                    {row.key === "android" ? (
+                      <span className="limbo-spec__cursor" aria-hidden="true" />
+                    ) : null}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <nav aria-label={t.nav.label} className="limbo-nav">
+            {sections.map((item) => (
+              <a key={item.href} href={item.href} className="limbo-nav__link">
+                {item.label}
+              </a>
+            ))}
+          </nav>
         </div>
       </section>
 
@@ -236,7 +293,7 @@ export function LimboosAndroidView({ qr }: LimboosAndroidViewProps) {
           <h2 id="limbo-install" className="section-title dr-rule">
             {t.install.title}
           </h2>
-          <p className="limbo-lead mt-5 max-w-[60ch]">{t.install.lead}</p>
+          <p className="limbo-lead mt-5 max-w-[62ch]">{t.install.lead}</p>
           <div className="mt-8">
             <InstallGuide
               t={t.install}
@@ -254,7 +311,7 @@ export function LimboosAndroidView({ qr }: LimboosAndroidViewProps) {
             {t.update.title}
           </h2>
           <div className="limbo-card mt-8">
-            <p className="limbo-lead">{t.update.lead}</p>
+            <p className="limbo-lead max-w-[62ch]">{t.update.lead}</p>
             <ol className="limbo-steps mt-6">
               {t.update.steps.map((step, i) => (
                 <li key={step} className="limbo-step">
@@ -265,8 +322,13 @@ export function LimboosAndroidView({ qr }: LimboosAndroidViewProps) {
                 </li>
               ))}
             </ol>
-            <p className="limbo-body limbo-muted mt-6">{t.update.footnote}</p>
-            <p className="limbo-body mt-4">
+            <div className="limbo-note mt-6">
+              <p className="limbo-body flex items-start gap-2.5 max-w-[65ch]">
+                <span className="led led-olive mt-2" aria-hidden="true" />
+                <span>{t.update.footnote}</span>
+              </p>
+            </div>
+            <p className="limbo-body mt-5 max-w-[65ch]">
               {t.update.conflict}{" "}
               <a href="#problemas" className="limbo-link">
                 {t.update.conflictLink}
@@ -282,7 +344,7 @@ export function LimboosAndroidView({ qr }: LimboosAndroidViewProps) {
           <h2 id="limbo-problems" className="section-title dr-rule">
             {t.problems.title}
           </h2>
-          <div className="mt-8 space-y-3">
+          <div className="mt-8 space-y-2.5">
             {t.problems.items.map((item) => (
               <details key={item.q} className="limbo-faq">
                 <summary>{item.q}</summary>
@@ -299,7 +361,7 @@ export function LimboosAndroidView({ qr }: LimboosAndroidViewProps) {
             {t.verify.title}
           </h2>
           <div className="limbo-card mt-8">
-            <p className="limbo-body max-w-[60ch]">{t.verify.lead}</p>
+            <p className="limbo-body max-w-[62ch]">{t.verify.lead}</p>
             {published ? (
               <>
                 <p className="label-caps limbo-muted mt-6">{fill(t.verify.hashLabel, vars)}</p>
@@ -318,30 +380,36 @@ export function LimboosAndroidView({ qr }: LimboosAndroidViewProps) {
                 </div>
               </>
             ) : null}
-            <p className="limbo-body mt-6">{t.verify.commandLead}</p>
-            <p className="label-caps limbo-muted mt-4">{t.verify.linux}</p>
-            <div className="limbo-terminal mt-2">
-              <CopyTerminal command="sha256sum limboos-*.apk" />
-            </div>
-            <p className="label-caps limbo-muted mt-4">{t.verify.mac}</p>
-            <div className="limbo-terminal mt-2">
-              <CopyTerminal command="shasum -a 256 limboos-*.apk" />
+            <p className="limbo-body mt-7 max-w-[62ch]">{t.verify.commandLead}</p>
+            <div className="limbo-cmd-grid mt-4">
+              <div className="min-w-0">
+                <p className="label-caps limbo-muted">{t.verify.linux}</p>
+                <div className="limbo-terminal mt-2">
+                  <CopyTerminal command="sha256sum limboos-*.apk" />
+                </div>
+              </div>
+              <div className="min-w-0">
+                <p className="label-caps limbo-muted">{t.verify.mac}</p>
+                <div className="limbo-terminal mt-2">
+                  <CopyTerminal command="shasum -a 256 limboos-*.apk" />
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {release.notes[locale].length ? (
-        <section className="limbo-section" aria-labelledby="limbo-notes">
+      {hasNotes ? (
+        <section id="novidades" className="limbo-section" aria-labelledby="limbo-notes">
           <div className="limbo-wrap">
             <h2 id="limbo-notes" className="section-title dr-rule">
               {fill(t.notes.title, vars)}
             </h2>
-            <ul className="limbo-card mt-8 space-y-2">
+            <ul className="limbo-card mt-8 space-y-3">
               {release.notes[locale].map((note) => (
-                <li key={note} className="limbo-body flex gap-3">
+                <li key={note} className="limbo-body flex gap-3 max-w-[65ch]">
                   <span className="limbo-dot" aria-hidden="true" />
-                  {note}
+                  <span>{note}</span>
                 </li>
               ))}
             </ul>
@@ -351,30 +419,37 @@ export function LimboosAndroidView({ qr }: LimboosAndroidViewProps) {
 
       <footer className="limbo-section limbo-foot">
         <div className="limbo-wrap">
-          <div className="flex items-center gap-3">
-            <span
-              className="limbo-icon limbo-icon--sm"
-              aria-hidden="true"
-              style={{ "--limbo-icon": `url(${limboosAssets.icon})` } as CSSProperties}
-            />
-            <p className="limbo-body font-semibold">{t.footer.madeBy}</p>
+          <div className="limbo-card limbo-foot__card">
+            <div className="flex items-center gap-3.5">
+              <span
+                className="limbo-icon limbo-icon--sm"
+                aria-hidden="true"
+                style={{ "--limbo-icon": `url(${limboosAssets.icon})` } as CSSProperties}
+              />
+              <p className="limbo-body font-semibold text-(--text-primary)">{t.footer.madeBy}</p>
+            </div>
+            <nav aria-label={t.footer.linksLabel} className="mt-5">
+              <ul className="flex flex-wrap gap-2">
+                {[
+                  { href: limboosLinks.web, label: t.footer.web },
+                  { href: limboosLinks.privacy, label: t.footer.privacy },
+                  { href: limboosLinks.terms, label: t.footer.terms },
+                  { href: limboosLinks.support, label: t.footer.support },
+                ].map((link) => (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      className="btn-tactical limbo-foot__link min-h-11! px-3.5! py-2!"
+                      rel="noopener"
+                    >
+                      {link.label}
+                      <ExternalArrow />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
-          <nav aria-label={t.footer.linksLabel} className="mt-5">
-            <ul className="flex flex-wrap gap-2">
-              {[
-                { href: limboosLinks.privacy, label: t.footer.privacy },
-                { href: limboosLinks.terms, label: t.footer.terms },
-                { href: limboosLinks.support, label: t.footer.support },
-                { href: limboosLinks.web, label: t.footer.web },
-              ].map((link) => (
-                <li key={link.href}>
-                  <a href={link.href} className="btn-tactical min-h-11! px-3.5! py-2!" rel="noopener">
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
         </div>
       </footer>
     </div>

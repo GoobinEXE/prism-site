@@ -44,11 +44,14 @@ function BrandPanel({
   const guide = t.brands[brand];
   return (
     <>
-      <p className="limbo-body">{guide.intro}</p>
+      <p className="limbo-body max-w-[65ch]">{guide.intro}</p>
       {guide.note ? (
         <div className="limbo-note mt-5">
-          <p className="font-semibold">{guide.note.title}</p>
-          <p className="mt-1">{guide.note.body}</p>
+          <p className="limbo-note__title">
+            <span className="led led-yellow" aria-hidden="true" />
+            {guide.note.title}
+          </p>
+          <p className="limbo-body mt-1.5 max-w-[65ch]">{guide.note.body}</p>
         </div>
       ) : null}
       <ol className="limbo-steps mt-6" aria-label={t.stepsLabel}>

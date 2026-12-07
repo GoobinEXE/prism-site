@@ -39,6 +39,10 @@ export type LimboosAndroidMessages = {
     android: string;
     waiting: string;
   };
+  nav: {
+    label: string;
+    notes: string;
+  };
   desktop: {
     title: string;
     body: string;
@@ -124,6 +128,10 @@ const pt: LimboosAndroidMessages = {
     size: "Tamanho",
     android: "Android",
     waiting: "aguardando",
+  },
+  nav: {
+    label: "Seções da página",
+    notes: "Novidades",
   },
   desktop: {
     title: "Instale pelo seu aparelho Android",
@@ -294,6 +302,10 @@ const en: LimboosAndroidMessages = {
     size: "Size",
     android: "Android",
     waiting: "pending",
+  },
+  nav: {
+    label: "Page sections",
+    notes: "What's new",
   },
   desktop: {
     title: "Install from your Android device",
