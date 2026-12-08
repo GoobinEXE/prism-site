@@ -18,7 +18,7 @@ O script confere o APK (assinatura ZIP e certificado via `apksigner`), lê `pack
 
 ## Certificado de assinatura
 
-`LIMBOOS_SIGNING_CERT_SHA256` em `src/lib/limboos.ts` está vazio. TODO: preencher com a impressão digital SHA-256 da chave de release (`keytool -list -v -keystore <release.keystore> -alias <alias>`, linha `SHA256:`). Preenchido, ele aparece na seção "Verificação de integridade" da página. O mesmo valor vai no README do `GoobinEXE/limboos-android` (`docs/releases/limboos-android/README.md`).
+`LIMBOOS_SIGNING_CERT_SHA256` em `src/lib/limboos.ts` guarda a impressão digital SHA-256 da chave de release: `13:42:4E:1F:4B:B2:B0:40:BD:87:93:82:57:09:0B:00:9A:21:DB:8E:CF:38:D1:92:DA:BB:02:4B:57:47:35:2C`. Ela aparece na seção "Verificação de integridade" da página e no README do `GoobinEXE/limboos-android` (`docs/releases/limboos-android/README.md`). Trocou a chave, atualize os dois. Para ler de um APK assinado: `apksigner verify --print-certs <arquivo.apk>`; de um keystore: `keytool -list -v -keystore caminho/release.keystore -alias nome-do-alias`.
 
 ## Ícone e banner
 

@@ -530,6 +530,84 @@ a {
   color: #f0f0f2;
 }
 
+/* ─── Selos de loja: App Store oficial + APK no mesmo formato (Lumen, LimboOS) ─── */
+.store-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.store-badge {
+  display: inline-flex;
+  flex-shrink: 0;
+  border-radius: 9px;
+  transition: transform 0.15s ease;
+}
+
+.store-badge--apple img {
+  display: block;
+  width: auto;
+  height: 48px;
+}
+
+.store-badge--apk {
+  align-items: center;
+  gap: 0.5rem;
+  height: 48px;
+  padding: 0 1rem 0 0.75rem;
+  border: 1px solid #a6a6a6;
+  background: #000000;
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", var(--font-roboto, Roboto), sans-serif;
+  text-decoration: none;
+}
+
+.store-badge--apk[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a.store-badge:hover {
+    transform: translateY(-1px);
+  }
+}
+
+a.store-badge:active {
+  transform: scale(0.98);
+}
+
+.store-badge__icon {
+  width: 1.6rem;
+  height: 1.6rem;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.store-badge__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.store-badge__top {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.store-badge__name {
+  margin-top: 2px;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
 /* ─── Layout ─── */
 @layer components {
   .section {
