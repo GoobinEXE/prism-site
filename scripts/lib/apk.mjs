@@ -157,7 +157,8 @@ export const signerCertSha256 = (path) => {
   if (!bin) return { missing: true, error: "apksigner não encontrado (Android SDK build-tools)." };
   try {
     const out = execFileSync(bin, ["verify", "--print-certs", path], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
-    const match = out.match(/Signer #1 certificate SHA-256 digest:\s*([0-9a-f]{64})/i);
+    // build-tools 36 escreve "Signer #1 certificate"; o 37 passou a escrever "V2 Signer: certificate".
+    const match = out.match(/^(?:Signer #1|V\d+(?:\.\d+)? Signer:) certificate SHA-256 digest:\s*([0-9a-f]{64})/im);
     if (!match) return { missing: false, error: "apksigner não devolveu o certificado." };
     return { value: match[1].toUpperCase().match(/../g).join(":") };
   } catch (e) {

@@ -3,9 +3,10 @@
 import { useEffect, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { ChamberLink } from "@/components/ChamberLink";
 import { CopyTerminal } from "@/components/CopyTerminal";
+import { ApkBadge, AppStoreBadge } from "@/components/StoreBadges";
 import { useLocale } from "@/components/LocaleProvider";
 import { DarkRoomLogo } from "@/components/logos/DarkRoomLogo";
-import { localeHtmlLang, type Locale } from "@/lib/i18n/locale";
+import { localeHtmlLang } from "@/lib/i18n/locale";
 import { limboosAndroidMessages } from "@/lib/i18n/limboosAndroid";
 import {
   LIMBOOS_APP_STORE_URL,
@@ -25,45 +26,6 @@ type LimboosAndroidViewProps = {
 };
 
 const subscribeNothing = () => () => {};
-
-function AppStoreBadge({ alt, locale }: { alt: string; locale: Locale }) {
-  return (
-    <a href={LIMBOOS_APP_STORE_URL} className="limbo-store__badge" rel="noopener">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={limboosAssets.appStoreBadge[locale]} alt={alt} width={156} height={52} />
-    </a>
-  );
-}
-
-function ApkBadge({ top, label, published }: { top: string; label: string; published: boolean }) {
-  const content = (
-    <>
-      <svg viewBox="0 0 24 24" className="limbo-apk__icon" aria-hidden="true">
-        <path d="M12 3.5v11m0 0-4.5-4.5M12 14.5l4.5-4.5" />
-        <path d="M4.5 15.5v4.75h15V15.5" />
-      </svg>
-      <span className="limbo-apk__text" aria-hidden="true">
-        <span className="limbo-apk__top">{top}</span>
-        <span className="limbo-apk__name">Android</span>
-      </span>
-    </>
-  );
-  return published ? (
-    <a href={limboosRelease.apkUrl} className="limbo-apk" aria-label={label} download>
-      {content}
-    </a>
-  ) : (
-    <span
-      className="limbo-apk"
-      role="link"
-      aria-disabled="true"
-      aria-label={label}
-      aria-describedby="limbo-soon"
-    >
-      {content}
-    </span>
-  );
-}
 
 function ExternalArrow() {
   return (
@@ -140,14 +102,15 @@ export function LimboosAndroidView({ qr }: LimboosAndroidViewProps) {
 
   const apkBadge = (
     <ApkBadge
+      href={published ? release.apkUrl : null}
       top={published ? t.hero.apkTop : t.hero.apkTopSoon}
       label={apkLabel}
-      published={published}
+      describedBy="limbo-soon"
     />
   );
 
-  const appStoreBadge = limboosAppStoreLive ? (
-    <AppStoreBadge alt={t.ios.cta} locale={locale} />
+  const appStoreBadge = limboosAppStoreLive && kind !== "android" ? (
+    <AppStoreBadge href={LIMBOOS_APP_STORE_URL} src={limboosAssets.appStoreBadge[locale]} alt={t.ios.cta} />
   ) : null;
 
   return (
@@ -215,7 +178,7 @@ export function LimboosAndroidView({ qr }: LimboosAndroidViewProps) {
                 </div>
               ) : (
                 <div className="mt-7">
-                  <div className="limbo-badges">
+                  <div className="store-badges">
                     {appStoreFirst ? (
                       <>
                         {appStoreBadge}
