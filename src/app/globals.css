@@ -1105,14 +1105,18 @@ a.store-badge:active {
 }
 
 .site-header {
-  transition:
-    opacity 0.3s ease,
-    transform 0.3s ease;
+  transform: translate3d(0, calc(var(--header-hide, 0) * -100%), 0);
+}
+
+.site-header__bar {
+  transition: background-color 0.35s ease;
+}
+
+.site-header__bar > .container {
+  opacity: calc(1 - var(--header-hide, 0) * 1.6);
 }
 
 html[data-portal-active] .site-header {
-  opacity: 0;
-  transform: translateY(-100%);
   pointer-events: none;
 }
 
@@ -1121,6 +1125,15 @@ html[data-portal-active] .site-header {
   position: relative;
   isolation: isolate;
   color: #edeef1;
+}
+
+.dr-portal__veil {
+  position: fixed;
+  inset: 0;
+  background: #090a0c;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
 }
 
 .dr-portal__stage {
@@ -1138,8 +1151,6 @@ html[data-portal-active] .site-header {
   position: absolute;
   inset: 0;
   background: #090a0c;
-  visibility: hidden;
-  opacity: 0;
 }
 
 .dr-portal__lockup {
@@ -1148,7 +1159,6 @@ html[data-portal-active] .site-header {
   z-index: 1;
   width: min(72vw, 46rem);
   aspect-ratio: 1203 / 756;
-  visibility: hidden;
   backface-visibility: hidden;
 }
 

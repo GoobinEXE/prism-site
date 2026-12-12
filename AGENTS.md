@@ -78,7 +78,7 @@ Valores: `prism` | `dark-room` no `<html>`.
 - `phaseFromPath` em `src/lib/chamber.ts`: path `/dark-room` → dark-room; resto → prism.
 - Bootstrap da fase via `next/script` `beforeInteractive` no `layout.tsx` raiz (cobre `/dark-room`); não colocar `<script>` inline em layouts aninhados, o React acusa erro na navegação.
 - `ThemeSync` sincroniza fase ao pathname; respeita overlay da câmara ativo.
-- Na home, `DarkRoomPortal` troca fase pelo tempo da timeline do scrub (`T.phase`, quando a camada preta cobre a tela).
+- Na home, `DarkRoomPortal` troca fase quando o topo do stage encosta no topo da janela (início do pin).
 - Tokens CSS: bloco `[data-phase="prism"]` (Marfim chapado) vs `[data-phase="dark-room"]` (carvão / magenta / CRT). O site inteiro é chapado: sem degradê, blur, vidro, glow ou scanline. Única textura: o grão, embutido nas superfícies em vez de sobreposto. Cada superfície chapada tem um tile opaco 250×250 com a cor exata do token ± ruído de média zero (`public/assets/brand/overlays/grain-{prism,dark-room}-{bg,glass,elevated}.png`, gerados por `python3 scripts/gen-grain.py`). A distribuição do ruído copia a medida da referência indieground.net (só 17% dos pixels sem desvio, −3 a +8 níveis); o arquivo deles não é usado. O fundo usa a div fixa `.grain` (`z-index: -1`, atrás do conteúdo); `.glass-spectrum`, `.glass-strong`, `.glass-elevated` e `.dr-entry` levam o tile no próprio `background`. As URLs passam por `withBase` em variáveis `--grain-*` no `<html>` (`layout.tsx`); `--grain-bg`, `--grain-glass` e `--grain-elevated` trocam por fase. Sem `mix-blend-mode` nem opacidade: no Chrome o overlay desloca o tom. Mudou a cor de uma superfície, regere o tile. Sombra só dura e sem desfoque, só na Dark Room (`--hard-shadow: 4px 4px 0 #000`); cantos `--radius` 2–4px no Prism e 0 na Dark Room.
 
 Travessia de fase entre rotas: `ChamberLink` + `ChamberProvider` + `playChamberTimeline` (`src/lib/chamberTimeline.ts`). Overlay de porta com carimbo ENTERING / ENTRANDO e LEAVING / SAINDO em `#8F9397` (~1.45s; reduced motion ~240ms). Nenhuma cor da fita aparece junto do logo Dark Room no overlay.
@@ -87,10 +87,10 @@ Travessia de fase entre rotas: `ChamberLink` + `ChamberProvider` + `playChamberT
 
 ## Portal Dark Room (home)
 
-A seção `#portal-dark-room` (`DarkRoomPortal`) é um stage pinado (GSAP ScrollTrigger, `scrub: 0.5`, ~1.8 viewports desktop / 1.6 mobile, em `SCROLL_VIEWPORTS`). A entrada é scroll. A transição usa **só** o logo Dark Room: nenhum asset Prism aparece no stage, e o header (monograma P) sai de cena enquanto o pin está ativo. Beats (constantes `T` e `SWING` no componente):
+A seção `#portal-dark-room` (`DarkRoomPortal`) é um stage pinado (GSAP ScrollTrigger, `scrub: 0.5`, ~1 viewport desktop / 0.9 mobile, em `SCROLL_VIEWPORTS`). A entrada é scroll. A transição usa **só** o logo Dark Room: nenhum asset Prism aparece no stage, e o header (monograma P) sai de cena guiado pelo scroll (`--header-hide` no `<html>`, de 0 a 1: sobe e o conteúdo apaga enquanto o stage chega ao topo) e volta já na fase escura quando a Câmara entra. Na aproximação, o véu fixo `.dr-portal__veil` escurece a página de Marfim a Preto Fita Magnética (cor chapada interpolada, sem degradê) para o stage preto não chegar com corte seco. Beats (constantes `T` e `SWING` no componente):
 
-1. Luz apaga: camada Preto Fita Magnética entra sobre o fundo da página; a fase vira `dark-room` com a tela já preta
-2. Revelação: o logo surge com a porta fechada
+1. Entrada: o stage sobe já em Preto Fita Magnética com o logo visível e a porta fechada (sem fade); a fase vira `dark-room` quando o pin trava
+2. Pin: o scroll não desce a página, só anima o logo
 3. Porta gira de 0° a 180° (fechada → entreaberta canônica → aberta rente à parede); o vão é preto absoluto `#000`
 4. Travessia: dolly pelo vão; o preto do vão vira Preto Fita Magnética no fim para casar com a seção seguinte
 5. `Câmara de Maturação` / "Maturation Chamber": cards do lab; o logo do cabeçalho fecha a porta (entreaberta → fechada) conforme o scroll

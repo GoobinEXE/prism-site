@@ -57,17 +57,13 @@ const LAB: {
   },
 ];
 
-const SCROLL_VIEWPORTS = { desktop: 1.8, compact: 1.6 } as const;
+const SCROLL_VIEWPORTS = { desktop: 1, compact: 0.9 } as const;
 
-const SWING = { start: 2.1, end: 4.7 } as const;
+const SWING = { start: 0, end: 2.2 } as const;
 
 const T = {
-  dark: 1,
-  phase: 1,
-  develop: 1.1,
-  developed: 1.9,
-  dolly: 4.85,
-  end: 6.3,
+  dolly: 2.2,
+  end: 3.6,
 } as const;
 
 type Phase = "prism" | "dark-room";
@@ -81,8 +77,10 @@ function setHomePhase(phase: Phase) {
   }
 }
 
-function setPortalActive(active: boolean) {
-  document.documentElement.toggleAttribute("data-portal-active", active);
+function setHeaderHide(hide: number) {
+  const root = document.documentElement;
+  root.style.setProperty("--header-hide", hide.toFixed(4));
+  root.toggleAttribute("data-portal-active", hide > 0.5);
 }
 
 function lockupMap(lockup: HTMLElement) {
@@ -97,6 +95,7 @@ function lockupMap(lockup: HTMLElement) {
 export function DarkRoomPortal() {
   const { t } = useLocale();
   const stageRef = useRef<HTMLDivElement>(null);
+  const veilRef = useRef<HTMLDivElement>(null);
   const darkRef = useRef<HTMLDivElement>(null);
   const lockupRef = useRef<HTMLDivElement>(null);
   const logoRef = useRef<SVGSVGElement>(null);
@@ -105,12 +104,13 @@ export function DarkRoomPortal() {
 
   useLayoutEffect(() => {
     const stage = stageRef.current;
+    const veil = veilRef.current;
     const dark = darkRef.current;
     const lockup = lockupRef.current;
     const logo = logoRef.current;
     const inside = insideRef.current;
     const insideLogo = insideLogoRef.current;
-    if (!stage || !dark || !lockup || !logo || !inside || !insideLogo) {
+    if (!stage || !veil || !dark || !lockup || !logo || !inside || !insideLogo) {
       return;
     }
 
@@ -165,14 +165,70 @@ export function DarkRoomPortal() {
         };
 
         paint();
-        gsap.set(dark, { autoAlpha: 0 });
+        gsap.set(dark, { autoAlpha: 1 });
         gsap.set(lockup, {
-          autoAlpha: 0,
+          autoAlpha: 1,
           x: 0,
           y: 0,
           scale: 1,
           transformOrigin: DR_DOOR_ORIGIN,
           force3D: false,
+        });
+
+        gsap.set(veil, { autoAlpha: 0 });
+        gsap.fromTo(
+          veil,
+          { opacity: 0 },
+          {
+            opacity: 1,
+            ease: "none",
+            immediateRender: false,
+            scrollTrigger: {
+              trigger: stage,
+              start: "top 85%",
+              end: "top top",
+              scrub: 0.4,
+              invalidateOnRefresh: true,
+              onToggle: (self) =>
+                gsap.set(veil, { visibility: self.isActive ? "visible" : "hidden" }),
+            },
+          }
+        );
+
+        const header = { out: 0, back: 0 };
+        const syncHeader = () => setHeaderHide(header.out * (1 - header.back));
+        gsap.to(header, {
+          out: 1,
+          ease: "power2.in",
+          onUpdate: syncHeader,
+          scrollTrigger: {
+            trigger: stage,
+            start: "top 45%",
+            end: "top top",
+            scrub: 0.4,
+            invalidateOnRefresh: true,
+          },
+        });
+        gsap.to(header, {
+          back: 1,
+          ease: "power2.out",
+          onUpdate: syncHeader,
+          scrollTrigger: {
+            trigger: inside,
+            start: "top 95%",
+            end: "top 55%",
+            scrub: 0.4,
+            invalidateOnRefresh: true,
+          },
+        });
+
+        ScrollTrigger.create({
+          trigger: stage,
+          start: "top top",
+          onEnter: () => setHomePhase("dark-room"),
+          onLeaveBack: () => setHomePhase("prism"),
+          onRefresh: (self) =>
+            setHomePhase(self.progress > 0 ? "dark-room" : "prism"),
         });
 
         const tl = gsap.timeline({
@@ -187,20 +243,10 @@ export function DarkRoomPortal() {
             anticipatePin: 1,
             scrub: 0.5,
             invalidateOnRefresh: true,
-            onToggle: (self) => setPortalActive(self.isActive),
-          },
-          onUpdate: () => {
-            setHomePhase(tl.time() >= T.phase ? "dark-room" : "prism");
           },
         });
 
-        tl.to(dark, { autoAlpha: 1, duration: T.dark, ease: "power1.in" }, 0)
-          .to(
-            lockup,
-            { autoAlpha: 1, duration: T.developed - T.develop, ease: "power1.out" },
-            T.develop
-          )
-          .to(
+        tl.to(
             swing,
             {
               deg: 180,
@@ -250,14 +296,14 @@ export function DarkRoomPortal() {
 
         return () => {
           alive = false;
-          setPortalActive(false);
+          setHeaderHide(0);
         };
       }
     );
 
     return () => {
       mm.revert();
-      setPortalActive(false);
+      setHeaderHide(0);
       setHomePhase("prism");
     };
   }, []);
@@ -268,6 +314,7 @@ export function DarkRoomPortal() {
       className="dr-portal"
       aria-label="Dark Room"
     >
+      <div ref={veilRef} className="dr-portal__veil" aria-hidden="true" />
       <div ref={stageRef} className="dr-portal__stage">
         <div ref={darkRef} className="dr-portal__dark" aria-hidden="true" />
         <div ref={lockupRef} className="dr-portal__lockup">
