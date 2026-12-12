@@ -14,7 +14,7 @@ export function HomeView() {
     <>
       <HeroPrism />
 
-      <section className="section" aria-labelledby="solucoes-title">
+      <section className="section pb-10!" aria-labelledby="solucoes-title">
         <div className="container px-(--margin)">
           <h2 id="solucoes-title" className="section-title">
             {t.home.whatWeDo}
