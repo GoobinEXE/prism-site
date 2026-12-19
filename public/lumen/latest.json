@@ -1,30 +1,30 @@
 {
   "schema": 1,
   "app": "dev.prism.lumen",
-  "version": "1.1.0",
-  "build": 22,
-  "releasedAt": "2026-12-07",
+  "version": "1.2.0",
+  "build": 23,
+  "releasedAt": "2026-12-19",
   "minAndroid": "8.0",
   "minSdk": 26,
   "minSupportedBuild": 20,
-  "apkUrl": "https://github.com/GoobinEXE/lumen-android/releases/download/v1.1.0/lumen-1.1.0-22.apk",
-  "sizeBytes": 72947530,
-  "sha256": "ff1d957aaa3e37abd8e345af133a933b8036dcfd29fd6feb1af5597374ce6e7d",
+  "apkUrl": "https://github.com/GoobinEXE/lumen-android/releases/download/v1.2.0/lumen-1.2.0-23.apk",
+  "sizeBytes": 73553387,
+  "sha256": "5f85cc980603fe1de94ca5532b8e4664504c35dbb8f3a296e602551432e319ba",
   "pageUrl": "https://goobinexe.github.io/prism-site/lumen",
   "notes": {
     "pt": [
-      "Consultas: escolha se a consulta repete (todo dia, toda semana, a cada 2 semanas ou todo mês) e receba aviso na véspera e antes do horário.",
-      "Lembretes de check-in em Ajustes › Lembretes, em horários fixos ou sorteados dentro do seu dia. O toque abre o Dia.",
-      "No Dia, a água e a atenção plena que outros apps gravaram hoje aparecem abaixo do contador.",
-      "Ciclo no Dia: dia e fase de hoje, com Começou hoje.",
-      "Textos de avisos e notificações revistos para ficarem mais claros."
+      "O dia termina quando você dorme: o que você registra de madrugada, antes de dormir, conta no dia anterior.",
+      "Lembretes de check-in ao longo do dia ou uma vez por dia, e um check-in que fecha o dia.",
+      "Preparo para dormir: aviso antes da hora de dormir e uma lista curta no Dia. O remédio de dormir pode seguir a hora de dormir.",
+      "No card de Sono, a hora em que você dormiu ao lado da hora planejada.",
+      "Detecção de sono do Google e, no Android 15 ou mais novo, o modo Hora de dormir do Lumen."
     ],
     "en": [
-      "Appointments: choose whether an appointment repeats (daily, weekly, every 2 weeks, or monthly) and receive reminders the day before and ahead of time.",
-      "Check-in reminders in Settings › Reminders, at fixed times or randomized within your day. Tapping opens Day.",
-      "In Day, water and mindfulness logged today by other apps appear below the counter.",
-      "Cycle in Day: today's cycle day and phase, with Started today.",
-      "Alert and notification texts revised for clarity."
+      "Your day ends when you go to sleep: what you log after midnight, before sleeping, counts toward the previous day.",
+      "Check-in reminders throughout the day or once a day, plus a check-in that closes the day.",
+      "Wind-down: a reminder before bedtime and a short list in Day. Your sleep medication can follow your bedtime.",
+      "In the Sleep card, the time you fell asleep next to your planned bedtime.",
+      "Google sleep detection and, on Android 15 or newer, Lumen's Bedtime mode."
     ]
   }
 }
