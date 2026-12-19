@@ -1,30 +1,22 @@
 {
   "schema": 1,
   "app": "dev.prism.lumen",
-  "version": "1.2.0",
-  "build": 23,
+  "version": "1.2.1",
+  "build": 24,
   "releasedAt": "2026-12-19",
   "minAndroid": "8.0",
   "minSdk": 26,
   "minSupportedBuild": 20,
-  "apkUrl": "https://github.com/GoobinEXE/lumen-android/releases/download/v1.2.0/lumen-1.2.0-23.apk",
-  "sizeBytes": 73553387,
-  "sha256": "5f85cc980603fe1de94ca5532b8e4664504c35dbb8f3a296e602551432e319ba",
+  "apkUrl": "https://github.com/GoobinEXE/lumen-android/releases/download/v1.2.1/lumen-1.2.1-24.apk",
+  "sizeBytes": 73635303,
+  "sha256": "a6763141ab492c28fcee6af7524e8bd3f1432bb1ba4f982486ea8d23c8fbc5c2",
   "pageUrl": "https://goobinexe.github.io/prism-site/lumen",
   "notes": {
     "pt": [
-      "O dia termina quando você dorme: o que você registra de madrugada, antes de dormir, conta no dia anterior.",
-      "Lembretes de check-in ao longo do dia ou uma vez por dia, e um check-in que fecha o dia.",
-      "Preparo para dormir: aviso antes da hora de dormir e uma lista curta no Dia. O remédio de dormir pode seguir a hora de dormir.",
-      "No card de Sono, a hora em que você dormiu ao lado da hora planejada.",
-      "Detecção de sono do Google e, no Android 15 ou mais novo, o modo Hora de dormir do Lumen."
+      "Quando sai versão nova, o Lumen avisa por notificação e lembra de novo alguns dias depois. O toque abre a página de download."
     ],
     "en": [
-      "Your day ends when you go to sleep: what you log after midnight, before sleeping, counts toward the previous day.",
-      "Check-in reminders throughout the day or once a day, plus a check-in that closes the day.",
-      "Wind-down: a reminder before bedtime and a short list in Day. Your sleep medication can follow your bedtime.",
-      "In the Sleep card, the time you fell asleep next to your planned bedtime.",
-      "Google sleep detection and, on Android 15 or newer, Lumen's Bedtime mode."
+      "When a new version is out, Lumen sends a notification and reminds you again a few days later. Tapping opens the download page."
     ]
   }
 }
